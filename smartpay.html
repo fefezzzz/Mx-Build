@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SmartPay — Payments Built for Contractors | MX Build</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js" defer></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script>tailwind.config={theme:{extend:{colors:{'bd':'#0A1F5C','bm':'#1A3A8F','ba':'#2563EB','bl':'#F4F6FA','bt':'#1A1A2E'},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+<style>
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.4)}50%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .5s ease,transform .5s ease}.reveal-l.visible{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .5s ease}.reveal-r.visible{opacity:1;transform:translateX(0)}
+.pcta{animation:pulse2 2.2s infinite}
+#nav{transition:background .3s,box-shadow .3s}#nav.sc{background:#fff!important;box-shadow:0 1px 20px rgba(0,0,0,.08)}
+#nav.sc .nl{color:#1A1A2E!important}#nav.sc .gb{border-color:#d1d5db!important;color:#1A1A2E!important}
+.ch{transition:transform .25s,box-shadow .25s}.ch:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+</style>
+</head>
+<body class="bg-white font-sans text-bt antialiased">
+
+<nav id="nav" class="fixed top-0 inset-x-0 z-50 bg-transparent" x-data="{prod:false,ind:false,res:false}">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex-shrink-0"><svg width="110" viewBox="0 0 110 26" fill="none"><rect width="20" height="20" rx="4" fill="#2563EB"/><path d="M4 15L7.5 8l3.5 5.5L14.5 8 18 15" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="16" font-family="Inter" font-weight="800" font-size="13" fill="white">MX BUILD</text></svg></a>
+    <div class="hidden lg:flex items-center gap-1">
+      <div class="relative" @mouseenter="prod=true" @mouseleave="prod=false">
+        <button class="nl flex items-center gap-1 px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Product <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="prod" x-transition class="absolute top-full left-0 mt-1 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 grid grid-cols-1 gap-0.5">
+          <a href="theo-ai.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-semibold transition-colors"><span class="w-5 h-5 rounded bg-ba/10 flex items-center justify-center text-ba text-[10px] font-bold">AI</span>Theo (AI)</a>
+          <a href="job-management.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Job Management</a>
+          <a href="scheduling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Scheduling &amp; Dispatch</a>
+          <a href="estimates.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Estimates &amp; Proposals</a>
+          <a href="invoicing.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Invoicing</a>
+          <a href="smartpay.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-bl text-sm text-bt font-semibold"><span class="w-5 h-5 rounded bg-gray-100"></span>SmartPay</a>
+          <a href="accounts-receivable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Accounts Receivable</a>
+          <a href="accounts-payable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Accounts Payable</a>
+          <a href="reporting.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Reporting &amp; Profitability</a>
+          <a href="mobile-app.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Mobile App</a>
+          <a href="integrations.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Integrations</a>
+          <div class="border-t border-gray-100 mt-1 pt-1"><a href="all-features.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-ba font-semibold transition-colors">All Features →</a></div>
+        </div>
+      </div>
+      <div class="relative" @mouseenter="ind=true" @mouseleave="ind=false">
+        <button class="nl flex items-center gap-1 px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Industries <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="ind" x-transition class="absolute top-full left-0 mt-1 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 grid grid-cols-2 gap-0.5">
+          <a href="general-contractors.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🏗️ General Contractors</a>
+          <a href="trade-partners.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🤝 Trade Partners/Subs</a>
+          <a href="electrical.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">⚡ Electrical</a>
+          <a href="plumbing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🔧 Plumbing</a>
+          <a href="hvac.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">❄️ HVAC</a>
+          <a href="roofing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🏠 Roofing</a>
+          <a href="remodeling.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🔨 Remodeling</a>
+          <a href="concrete.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🪨 Concrete</a>
+          <a href="landscaping.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🌿 Landscaping</a>
+          <a href="cleaning.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🧹 Cleaning</a>
+          <a href="handyman.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🔩 Handyman</a>
+          <a href="painting.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🎨 Painting</a>
+          <a href="all-industries.html" class="col-span-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium text-center transition-colors">All Industries →</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nl px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Pricing</a>
+      <div class="relative" @mouseenter="res=true" @mouseleave="res=false">
+        <button class="nl flex items-center gap-1 px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Resources <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="res" x-transition class="absolute top-full left-0 mt-1 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 grid grid-cols-1 gap-0.5">
+          <a href="resources.html#blog" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">Blog</a>
+          <a href="customer-stories.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">Customer Stories</a>
+          <a href="resources.html#guides" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">Guides &amp; Free Tools</a>
+          <a href="resources.html#roi" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">ROI Calculator</a>
+          <a href="resources.html#help" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">Help Center</a>
+        </div>
+      </div>
+      <a href="about.html" class="nl px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#" class="gb hidden md:inline-block px-4 py-2 rounded-lg border border-white/35 text-white text-sm font-medium hover:bg-white/10 transition-colors">Login</a>
+      <a href="pricing.html" class="pcta px-5 py-2.5 rounded-lg bg-ba text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/25">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative overflow-hidden pt-32 pb-20" style="background:linear-gradient(140deg,#0A1F5C 0%,#1A3A8F 55%,#1e4db5 100%)">
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:56px 56px"></div>
+  <div class="relative max-w-5xl mx-auto px-6 text-center">
+    <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/10 text-white text-sm font-medium mb-8">
+      <svg class="w-4 h-4 text-ba" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+      SmartPay
+    </div>
+    <h1 class="reveal text-5xl lg:text-6xl font-black text-white leading-[1.07] mb-6" style="animation-delay:.1s">Every Payment Method.<br/><span style="-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#60a5fa,#a78bfa);display:inline">One Checkout. Zero Friction.</span></h1>
+    <p class="reveal text-xl text-white/70 max-w-2xl mx-auto mb-10" style="animation-delay:.2s">SmartPay lets clients pay however they want — card, ACH, financing, or cash — while depositing funds directly to your account in 1–2 business days. The lowest processing rates in the industry, built for trade.</p>
+    <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4" style="animation-delay:.3s">
+      <a href="pricing.html" class="pcta px-8 py-4 rounded-xl bg-white text-bd font-black text-base hover:bg-gray-50 transition-colors shadow-xl">Start Free Trial</a>
+      <a href="contact.html" class="px-8 py-4 rounded-xl border border-white/30 text-white font-semibold text-base hover:bg-white/10 transition-colors">See Rate Details →</a>
+    </div>
+  </div>
+  <!-- Payment methods mockup -->
+  <div class="reveal relative max-w-2xl mx-auto mt-14 px-6" style="animation-delay:.4s">
+    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-gray-100">
+        <p class="font-bold text-bt text-sm mb-1">Payment for INV-1094 · Garcia</p>
+        <p class="text-3xl font-black text-ba">$3,850.00</p>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="grid grid-cols-3 gap-2">
+          <div class="border-2 border-ba rounded-xl p-3 text-center cursor-pointer">
+            <svg class="w-5 h-5 text-ba mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+            <p class="text-xs font-semibold text-ba">Card</p>
+          </div>
+          <div class="border border-gray-200 rounded-xl p-3 text-center cursor-pointer hover:border-ba transition-colors">
+            <svg class="w-5 h-5 text-gray-400 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+            <p class="text-xs font-semibold text-gray-500">ACH</p>
+          </div>
+          <div class="border border-gray-200 rounded-xl p-3 text-center cursor-pointer hover:border-ba transition-colors">
+            <svg class="w-5 h-5 text-gray-400 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p class="text-xs font-semibold text-gray-500">Finance</p>
+          </div>
+        </div>
+        <div class="bg-bl rounded-xl p-3 flex items-center gap-3">
+          <div class="flex gap-1">
+            <div class="w-8 h-5 rounded bg-blue-600"></div>
+            <div class="w-8 h-5 rounded bg-red-500"></div>
+          </div>
+          <div class="flex-1 bg-white rounded-lg h-8 border border-gray-200 px-3 flex items-center text-sm text-gray-400">4242 4242 4242 4242</div>
+        </div>
+        <button class="w-full py-3 bg-ba text-white rounded-xl font-black text-base hover:bg-blue-700 transition-colors shadow-lg">Pay $3,850.00</button>
+        <p class="text-center text-xs text-gray-400">🔒 Secured by MX Build SmartPay · 2.3% card fee</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="py-20 bg-bl">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="reveal text-4xl font-black text-bt">The Payment Layer Contractors Actually Need</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="reveal ch bg-white rounded-2xl p-8 border border-gray-100" style="animation-delay:.1s">
+        <div class="w-12 h-12 rounded-xl bg-ba/10 flex items-center justify-center mb-5"><svg class="w-6 h-6 text-ba" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+        <h3 class="text-xl font-bold text-bt mb-3">Lowest Rates in the Industry</h3>
+        <p class="text-gray-500 leading-relaxed">2.3% + 30¢ for card. 0.8% for ACH bank transfer (max $5). No monthly fees, no minimums, no hidden charges. That's it.</p>
+      </div>
+      <div class="reveal ch bg-white rounded-2xl p-8 border border-gray-100" style="animation-delay:.2s">
+        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center mb-5"><svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg></div>
+        <h3 class="text-xl font-bold text-bt mb-3">Client Financing — You Get Paid Now</h3>
+        <p class="text-gray-500 leading-relaxed">Offer financing to clients for large jobs. They choose monthly payments — you receive 100% upfront within 2 business days. Close bigger jobs without clients saying "I'll need to save up."</p>
+      </div>
+      <div class="reveal ch bg-white rounded-2xl p-8 border border-gray-100" style="animation-delay:.3s">
+        <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center mb-5"><svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <h3 class="text-xl font-bold text-bt mb-3">Deposit Protection &amp; Milestones</h3>
+        <p class="text-gray-500 leading-relaxed">Collect deposits, progress payments, and final balances on your schedule. Automate milestone billing for multi-phase projects — set it once and get paid automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATE COMPARISON -->
+<section class="py-24 bg-white">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <h2 class="reveal text-4xl font-black text-bt mb-3">See How Much You Save</h2>
+      <p class="reveal text-gray-500 text-lg" style="animation-delay:.1s">On $500,000 in annual revenue processed through SmartPay vs. alternatives:</p>
+    </div>
+    <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-4" style="animation-delay:.2s">
+      <div class="bg-bl rounded-2xl p-6 border border-gray-100">
+        <p class="text-xs text-gray-400 font-semibold uppercase mb-3">Typical Square / Stripe</p>
+        <p class="text-3xl font-black text-red-500 mb-1">$15,250</p>
+        <p class="text-sm text-gray-500 mb-3">Fees per year @ 2.9% + 30¢</p>
+        <div class="space-y-1 text-xs text-gray-400">
+          <div>Card: 2.9% + $0.30</div>
+          <div>ACH: 0.8% (no cap)</div>
+          <div>No contractor-specific features</div>
+        </div>
+      </div>
+      <div class="bg-ba rounded-2xl p-6 shadow-xl text-white">
+        <p class="text-xs text-white/60 font-semibold uppercase mb-3">MX Build SmartPay</p>
+        <p class="text-3xl font-black mb-1">$11,600</p>
+        <p class="text-sm text-white/70 mb-3">Fees per year @ 2.3% + 30¢</p>
+        <div class="space-y-1 text-xs text-white/80">
+          <div>Card: 2.3% + $0.30</div>
+          <div>ACH: 0.8% (max $5 per txn)</div>
+          <div>Financing, milestones, QuickBooks sync</div>
+        </div>
+        <p class="mt-3 font-black text-white">You save $3,650/year</p>
+      </div>
+      <div class="bg-bl rounded-2xl p-6 border border-gray-100">
+        <p class="text-xs text-gray-400 font-semibold uppercase mb-3">Old-School Check/Cash</p>
+        <p class="text-3xl font-black text-gray-400 mb-1">28 days</p>
+        <p class="text-sm text-gray-500 mb-3">Average wait to get paid</p>
+        <div class="space-y-1 text-xs text-gray-400">
+          <div>No tracking or automation</div>
+          <div>Manual reconciliation</div>
+          <div>High no-pay risk</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="py-20" style="background:linear-gradient(135deg,#0A1F5C,#1A3A8F)">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <div class="reveal text-6xl text-white/20 font-black leading-none mb-4">"</div>
+    <blockquote class="reveal text-2xl font-semibold text-white leading-relaxed mb-8" style="animation-delay:.1s">"Switching to SmartPay saved us over $4,000 in processing fees last year. And offering financing helped us close three $30,000+ jobs that clients said they couldn't afford upfront."</blockquote>
+    <div class="reveal flex items-center justify-center gap-4" style="animation-delay:.2s">
+      <div class="w-12 h-12 rounded-full bg-ba flex items-center justify-center text-white font-black text-lg">A</div>
+      <div class="text-left"><p class="font-bold text-white">Ana L.</p><p class="text-white/60 text-sm">Owner, ProRemo Remodeling — Dallas, TX</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-28 relative overflow-hidden" style="background:linear-gradient(135deg,#0A1F5C 0%,#1A3A8F 60%,#2563EB 100%)">
+  <div class="absolute inset-0 opacity-[0.05]" style="background-image:radial-gradient(circle at 25px 25px,white 2px,transparent 0);background-size:50px 50px"></div>
+  <div class="relative max-w-3xl mx-auto px-6 text-center">
+    <h2 class="reveal text-4xl lg:text-5xl font-black text-white mb-5">Collect Every Dollar, Faster</h2>
+    <p class="reveal text-xl text-white/70 mb-10 max-w-xl mx-auto" style="animation-delay:.1s">Free 14-day trial. SmartPay activates instantly after your first job.</p>
+    <div class="reveal" style="animation-delay:.2s"><a href="pricing.html" class="pcta inline-flex items-center gap-3 px-10 py-4 rounded-2xl bg-white text-bd font-black text-lg hover:bg-gray-50 transition-colors shadow-2xl">Start Free Trial <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a></div>
+  </div>
+</section>
+
+<footer class="bg-bt py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div><svg width="110" viewBox="0 0 110 26" fill="none" class="mb-4"><rect width="20" height="20" rx="4" fill="#2563EB"/><path d="M4 15L7.5 8l3.5 5.5L14.5 8 18 15" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="16" font-family="Inter" font-weight="800" font-size="13" fill="white">MX BUILD</text></svg><p class="text-gray-400 text-sm leading-relaxed">Field service &amp; construction management software, powered by AI.</p></div>
+      <div><p class="text-white font-semibold text-sm mb-4">Industries</p><ul class="space-y-2"><li><a href="electrical.html" class="text-gray-400 text-sm hover:text-white transition-colors">Electrical</a></li><li><a href="plumbing.html" class="text-gray-400 text-sm hover:text-white transition-colors">Plumbing</a></li><li><a href="hvac.html" class="text-gray-400 text-sm hover:text-white transition-colors">HVAC</a></li><li><a href="roofing.html" class="text-gray-400 text-sm hover:text-white transition-colors">Roofing</a></li><li><a href="all-industries.html" class="text-ba text-sm hover:text-blue-400 transition-colors">All Industries →</a></li></ul></div>
+      <div><p class="text-white font-semibold text-sm mb-4">Product</p><ul class="space-y-2"><li><a href="theo-ai.html" class="text-gray-400 text-sm hover:text-white transition-colors">Theo AI</a></li><li><a href="invoicing.html" class="text-gray-400 text-sm hover:text-white transition-colors">Invoicing</a></li><li><a href="smartpay.html" class="text-gray-400 text-sm hover:text-white transition-colors">SmartPay</a></li><li><a href="accounts-receivable.html" class="text-gray-400 text-sm hover:text-white transition-colors">Accounts Receivable</a></li><li><a href="reporting.html" class="text-gray-400 text-sm hover:text-white transition-colors">Reporting</a></li></ul></div>
+      <div><p class="text-white font-semibold text-sm mb-4">Resources</p><ul class="space-y-2"><li><a href="pricing.html" class="text-gray-400 text-sm hover:text-white transition-colors">Pricing</a></li><li><a href="customer-stories.html" class="text-gray-400 text-sm hover:text-white transition-colors">Customer Stories</a></li><li><a href="resources.html#blog" class="text-gray-400 text-sm hover:text-white transition-colors">Blog</a></li><li><a href="about.html" class="text-gray-400 text-sm hover:text-white transition-colors">About</a></li><li><a href="contact.html" class="text-gray-400 text-sm hover:text-white transition-colors">Contact</a></li></ul></div>
+    </div>
+    <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-gray-500 text-sm">© 2025 MX Build. All rights reserved.</p>
+      <div class="flex gap-6"><a href="#" class="text-gray-500 text-sm hover:text-white transition-colors">Privacy Policy</a><a href="#" class="text-gray-500 text-sm hover:text-white transition-colors">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const el=x.target,d=parseFloat(el.style.animationDelay||0)*1000;setTimeout(()=>el.classList.add('visible'),d);ro.unobserve(el);}}),{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>80));
+</script>
+</body>
+</html>

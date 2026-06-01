@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mobile App – MX Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bd:'#0A1F5C',bm:'#1A3A8F',ba:'#2563EB',bl:'#F4F6FA',bt:'#1A1A2E'},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+<style>
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.4)}50%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .5s ease,transform .5s ease}.reveal-l.visible{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .5s ease}.reveal-r.visible{opacity:1;transform:translateX(0)}
+.pcta{animation:pulse2 2.2s infinite}
+#nav{transition:background .3s,box-shadow .3s}#nav.sc{background:#fff!important;box-shadow:0 1px 20px rgba(0,0,0,.08)}
+#nav.sc .nl{color:#1A1A2E!important}#nav.sc .gb{border-color:#d1d5db!important;color:#1A1A2E!important}
+.ch{transition:transform .25s,box-shadow .25s}.ch:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.phone-float{animation:float 4s ease-in-out infinite}
+.acc-b{border-bottom:1px solid #e5e7eb}.acc-t{display:none}.acc-b.open .acc-t{display:block}.acc-b.open .acc-icon{transform:rotate(45deg)}
+.acc-icon{transition:transform .25s}
+</style>
+</head>
+<body class="font-sans bg-white text-bt antialiased">
+
+<!-- NAV -->
+<nav id="nav" x-data="{prod:false,ind:false,res:false}" class="fixed w-full z-50 top-0" style="background:transparent">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563EB,#1A3A8F)">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <span class="font-black text-lg text-white nl tracking-tight">MX Build</span>
+    </a>
+    <div class="hidden lg:flex items-center gap-1">
+      <!-- Products -->
+      <div class="relative" @mouseenter="prod=true" @mouseleave="prod=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Products<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="prod" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[640px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 grid grid-cols-2 gap-1">
+          <a href="theo-ai.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">🤖</span>Theo AI Assistant</a>
+          <a href="job-management.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">💼</span>Job Management</a>
+          <a href="scheduling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">📅</span>Scheduling & Dispatch</a>
+          <a href="estimates.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">📋</span>Estimates & Proposals</a>
+          <a href="invoicing.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">🧾</span>Invoicing</a>
+          <a href="smartpay.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">💳</span>SmartPay Payments</a>
+          <a href="accounts-receivable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">📈</span>Accounts Receivable</a>
+          <a href="accounts-payable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">📤</span>Accounts Payable</a>
+          <a href="reporting.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">📊</span>Reporting & Insights</a>
+          <a href="mobile-app.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-bl text-sm text-bt font-semibold"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">📱</span>Mobile App</a>
+          <a href="integrations.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-ba">🔗</span>Integrations</a>
+        </div>
+      </div>
+      <!-- Industries -->
+      <div class="relative" @mouseenter="ind=true" @mouseleave="ind=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Industries<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="ind" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 grid grid-cols-2 gap-1">
+          <a href="electrical.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">⚡ Electrical</a>
+          <a href="plumbing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔧 Plumbing</a>
+          <a href="hvac.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">❄️ HVAC</a>
+          <a href="roofing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🏠 Roofing</a>
+          <a href="remodeling.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔨 Remodeling</a>
+          <a href="concrete.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🏗️ Concrete</a>
+          <a href="landscaping.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🌿 Landscaping</a>
+          <a href="cleaning.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">✨ Cleaning</a>
+          <a href="handyman.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🛠️ Handyman</a>
+          <a href="painting.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🎨 Painting</a>
+        </div>
+      </div>
+      <!-- Resources -->
+      <div class="relative" @mouseenter="res=true" @mouseleave="res=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Resources<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="res" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 flex flex-col gap-1">
+          <a href="customer-stories.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">Customer Stories</a>
+          <a href="resources.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">Blog & Guides</a>
+          <a href="pricing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">Pricing</a>
+          <a href="about.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">About Us</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2">Pricing</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="gb hidden lg:inline-flex nl text-white/90 hover:text-white text-sm font-medium border border-white/30 px-4 py-2 rounded-full transition">Schedule Demo</a>
+      <a href="pricing.html" class="pcta bg-ba hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-full transition">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:linear-gradient(140deg,#0A1F5C 0%,#1A3A8F 55%,#1e4db5 100%);padding-top:96px" class="relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:56px 56px"></div>
+  <div class="max-w-7xl mx-auto px-6 py-20 flex flex-col lg:flex-row items-center gap-16">
+    <!-- Left copy -->
+    <div class="lg:w-1/2 text-center lg:text-left reveal-l">
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm text-white/80 mb-6">
+        <span class="w-2 h-2 rounded-full bg-green-400"></span>iOS & Android — Free for All Plans
+      </div>
+      <h1 class="text-4xl lg:text-5xl font-black text-white leading-tight mb-6">
+        Your whole business,<br>
+        <span style="-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#60a5fa,#a78bfa);display:inline">in your pocket</span>
+      </h1>
+      <p class="text-lg text-white/75 mb-8 max-w-lg">
+        Technicians get jobs, updates, and client info on-site. Owners see everything in real time. No more phone tag, missed updates, or paper trails.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+        <a href="pricing.html" class="pcta bg-ba hover:bg-blue-600 text-white font-bold px-7 py-3.5 rounded-full text-base transition">Start Free Trial</a>
+        <a href="contact.html" class="border border-white/30 text-white hover:bg-white/10 font-semibold px-7 py-3.5 rounded-full text-base transition">Schedule a Demo</a>
+      </div>
+      <div class="flex items-center gap-6 mt-8 justify-center lg:justify-start">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          <span class="text-white/70 text-sm">Works offline</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          <span class="text-white/70 text-sm">Real-time sync</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          <span class="text-white/70 text-sm">GPS & photos</span>
+        </div>
+      </div>
+    </div>
+    <!-- Phone mockup -->
+    <div class="lg:w-1/2 flex justify-center reveal-r">
+      <div class="phone-float relative">
+        <!-- Phone frame -->
+        <div class="w-[260px] rounded-[40px] border-4 border-white/20 shadow-2xl overflow-hidden" style="background:#0f172a">
+          <!-- Status bar -->
+          <div class="flex justify-between items-center px-5 pt-3 pb-1">
+            <span class="text-white text-[10px] font-semibold">9:41</span>
+            <div class="flex items-center gap-1">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M1.5 8.5a13 13 0 0121 0M5 12a10 10 0 0114 0M8.5 15.5a6 6 0 017 0M12 19h.01"/></svg>
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+              <div class="flex items-center gap-0.5">
+                <div class="w-1 h-2 bg-white rounded-sm"></div>
+                <div class="w-1 h-3 bg-white rounded-sm"></div>
+                <div class="w-1 h-4 bg-white rounded-sm"></div>
+                <div class="w-1 h-5 bg-white rounded-sm"></div>
+              </div>
+            </div>
+          </div>
+          <!-- App header -->
+          <div class="px-4 pb-2 pt-1 flex items-center justify-between">
+            <div>
+              <p class="text-white/50 text-[9px]">Good morning,</p>
+              <p class="text-white font-bold text-sm">Carlos M.</p>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-ba flex items-center justify-center">
+              <span class="text-white text-xs font-bold">CM</span>
+            </div>
+          </div>
+          <!-- Today badge -->
+          <div class="mx-4 mb-2 rounded-xl p-3" style="background:linear-gradient(135deg,#1A3A8F,#2563EB)">
+            <p class="text-white/60 text-[9px] mb-0.5">TODAY'S JOBS</p>
+            <div class="flex justify-between items-end">
+              <div>
+                <p class="text-white font-bold text-xl">4</p>
+                <p class="text-white/70 text-[9px]">2 complete · 1 active · 1 upcoming</p>
+              </div>
+              <div class="text-right">
+                <p class="text-green-400 font-bold text-sm">$3,840</p>
+                <p class="text-white/60 text-[9px]">est. revenue</p>
+              </div>
+            </div>
+          </div>
+          <!-- Active job card -->
+          <div class="mx-4 mb-2 bg-white/10 rounded-xl p-3 border border-blue-400/30">
+            <div class="flex items-center gap-1.5 mb-1.5">
+              <div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+              <span class="text-green-400 text-[9px] font-semibold uppercase">Active</span>
+            </div>
+            <p class="text-white font-semibold text-[11px]">AC Repair – Johnson Residence</p>
+            <p class="text-white/50 text-[9px] mt-0.5">1402 Maple Dr, Tampa FL</p>
+            <div class="flex gap-2 mt-2">
+              <button class="bg-ba text-white text-[9px] font-semibold px-2.5 py-1 rounded-md">Check In</button>
+              <button class="bg-white/10 text-white text-[9px] px-2.5 py-1 rounded-md">View Details</button>
+              <button class="bg-white/10 text-white text-[9px] px-2.5 py-1 rounded-md">📷</button>
+            </div>
+          </div>
+          <!-- Next job -->
+          <div class="mx-4 mb-3 bg-white/5 rounded-xl p-3">
+            <div class="flex items-center gap-1.5 mb-1">
+              <div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div>
+              <span class="text-yellow-400 text-[9px] font-semibold uppercase">Up Next · 2:00 PM</span>
+            </div>
+            <p class="text-white font-semibold text-[11px]">HVAC Install – Riverdale Office</p>
+            <p class="text-white/50 text-[9px] mt-0.5">88 Commerce Blvd, Tampa FL</p>
+          </div>
+          <!-- Bottom nav -->
+          <div class="flex justify-around items-center px-4 py-3 border-t border-white/10">
+            <div class="flex flex-col items-center gap-0.5">
+              <svg class="w-4 h-4 text-ba" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+              <span class="text-ba text-[8px]">Home</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5">
+              <svg class="w-4 h-4 text-white/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+              <span class="text-white/40 text-[8px]">Jobs</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5">
+              <svg class="w-4 h-4 text-white/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span class="text-white/40 text-[8px]">Photos</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5">
+              <svg class="w-4 h-4 text-white/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+              <span class="text-white/40 text-[8px]">Profile</span>
+            </div>
+          </div>
+        </div>
+        <!-- Floating badges -->
+        <div class="absolute -left-10 top-20 bg-white rounded-xl px-3 py-2 shadow-xl text-xs font-semibold text-bt flex items-center gap-2">
+          <span class="text-green-500">✓</span> Checked in · 9:42 AM
+        </div>
+        <div class="absolute -right-12 bottom-28 bg-white rounded-xl px-3 py-2 shadow-xl text-xs font-semibold text-bt flex items-center gap-2">
+          📷 <span>3 photos added</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFIT CARDS -->
+<section class="py-20 bg-bl">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <h2 class="text-3xl font-black text-bt mb-4">Built for the field, not the office</h2>
+      <p class="text-gray-500 max-w-xl mx-auto">Everything your techs need on-site and everything you need to stay in control — all in one app.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-2xl p-8 ch reveal" style="animation-delay:.1s">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-ba" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-bt mb-3">GPS Check-In & Check-Out</h3>
+        <p class="text-gray-500 leading-relaxed">Technicians tap once to log arrival and departure. You get verified timestamps and location pins — no more disputed hours or ghost visits.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-8 ch reveal" style="animation-delay:.2s">
+        <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-bt mb-3">Photo & Video Documentation</h3>
+        <p class="text-gray-500 leading-relaxed">Capture before/after photos, tag them to the job, and they instantly appear in the office. Protect yourself from disputes with timestamped visual records.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-8 ch reveal" style="animation-delay:.3s">
+        <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8.5 2h7l1 4H7.5l1-4zM2 6h20l-2 14H4L2 6z"/><path d="M12 10v4M10 12h4"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-bt mb-3">Full Offline Mode</h3>
+        <p class="text-gray-500 leading-relaxed">Jobs load even when there's no signal. Techs can update notes, add photos, and complete checklists underground, in basements, or in dead zones — everything syncs when they reconnect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 1: Job Details & Checklists -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+    <!-- Mockup -->
+    <div class="lg:w-1/2 reveal-l">
+      <div class="bg-bt rounded-2xl p-6 shadow-2xl max-w-sm mx-auto">
+        <!-- Job header -->
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <span class="bg-green-500/20 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full">In Progress</span>
+            <h4 class="text-white font-bold text-lg mt-2">AC Repair</h4>
+            <p class="text-white/50 text-sm">Johnson Residence · Tampa FL</p>
+          </div>
+          <div class="text-right">
+            <p class="text-white/50 text-xs">Est. revenue</p>
+            <p class="text-white font-bold text-lg">$680</p>
+          </div>
+        </div>
+        <!-- Checklist -->
+        <div class="mb-4">
+          <p class="text-white/50 text-xs font-semibold uppercase mb-3">Job Checklist</p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2">
+              <div class="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="text-white/80 text-sm line-through">Inspect outdoor unit</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2">
+              <div class="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="text-white/80 text-sm line-through">Check refrigerant level</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2 border border-ba/40">
+              <div class="w-5 h-5 rounded-full border-2 border-ba flex-shrink-0"></div>
+              <span class="text-white text-sm font-medium">Replace capacitor</span>
+              <span class="ml-auto text-ba text-xs font-semibold">Now</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2">
+              <div class="w-5 h-5 rounded-full border-2 border-white/20 flex-shrink-0"></div>
+              <span class="text-white/50 text-sm">Test system & document</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2">
+              <div class="w-5 h-5 rounded-full border-2 border-white/20 flex-shrink-0"></div>
+              <span class="text-white/50 text-sm">Collect payment</span>
+            </div>
+          </div>
+        </div>
+        <!-- Notes -->
+        <div class="bg-white/5 rounded-xl p-3 mb-4">
+          <p class="text-white/50 text-xs font-semibold mb-1">TECH NOTE</p>
+          <p class="text-white/80 text-sm">Capacitor reads 35/5 μF — should be 45/5. Replacing from truck stock. Part cost $28.</p>
+        </div>
+        <!-- Buttons -->
+        <div class="flex gap-2">
+          <button class="flex-1 bg-ba text-white text-sm font-semibold py-2.5 rounded-xl">Add Photo</button>
+          <button class="flex-1 bg-white/10 text-white text-sm font-semibold py-2.5 rounded-xl">Next Step</button>
+        </div>
+      </div>
+    </div>
+    <!-- Copy -->
+    <div class="lg:w-1/2 reveal-r">
+      <span class="inline-block bg-blue-50 text-ba text-sm font-semibold px-4 py-1.5 rounded-full mb-4">Field Workflow</span>
+      <h2 class="text-3xl lg:text-4xl font-black text-bt mb-6">Every job detail, right on-site</h2>
+      <p class="text-gray-500 text-lg mb-6 leading-relaxed">Techs see the full job brief before they arrive — client notes, previous visit history, parts list, and step-by-step checklists. No more calling the office to ask "what are we doing here?"</p>
+      <ul class="space-y-4">
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Digital checklists</span> — techs can't skip steps; every item is logged with who did it and when</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">In-line notes</span> — jot findings, parts used, and client instructions without switching apps</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Visit history</span> — see what the last tech did, what parts were used, and any recurring issues</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 2: Photo uploads & Signature -->
+<section class="py-24 bg-bl">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row-reverse items-center gap-16">
+    <!-- Mockup -->
+    <div class="lg:w-1/2 reveal-r">
+      <div class="bg-white rounded-2xl shadow-2xl overflow-hidden max-w-sm mx-auto">
+        <!-- Header -->
+        <div class="p-4 border-b border-gray-100">
+          <p class="font-bold text-bt">Job Photos & Sign-Off</p>
+          <p class="text-gray-400 text-sm">AC Repair · Johnson Residence</p>
+        </div>
+        <!-- Photo grid -->
+        <div class="p-4">
+          <p class="text-gray-400 text-xs font-semibold uppercase mb-2">Before</p>
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="aspect-square rounded-lg bg-gray-200 flex items-center justify-center">
+              <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="aspect-square rounded-lg bg-gray-200 flex items-center justify-center">
+              <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="aspect-square rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center cursor-pointer">
+              <span class="text-gray-400 text-xl">+</span>
+            </div>
+          </div>
+          <p class="text-gray-400 text-xs font-semibold uppercase mb-2">After</p>
+          <div class="grid grid-cols-3 gap-2 mb-5">
+            <div class="aspect-square rounded-lg bg-blue-100 flex items-center justify-center relative">
+              <svg class="w-6 h-6 text-ba" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <div class="absolute top-1 right-1 w-4 h-4 rounded-full bg-green-500 flex items-center justify-center"><svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+            </div>
+            <div class="aspect-square rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center cursor-pointer">
+              <span class="text-gray-400 text-xl">+</span>
+            </div>
+            <div class="aspect-square rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center cursor-pointer">
+              <span class="text-gray-400 text-xl">+</span>
+            </div>
+          </div>
+          <!-- Signature pad -->
+          <div class="border border-gray-200 rounded-xl p-3 bg-gray-50">
+            <p class="text-gray-400 text-xs font-semibold uppercase mb-2">Client Signature</p>
+            <div class="h-16 bg-white rounded-lg border border-dashed border-gray-300 flex items-center justify-center relative overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 200 60">
+                <path d="M20 40 Q40 15 60 35 Q80 55 100 30 Q120 10 140 38 Q155 50 170 35" stroke="#1A3A8F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="text-gray-400 text-[10px] mt-1">Client: Mary Johnson · Signed 1:47 PM</p>
+          </div>
+        </div>
+        <div class="px-4 pb-4">
+          <button class="w-full bg-ba text-white font-bold py-3 rounded-xl text-sm">Complete Job & Send Invoice</button>
+        </div>
+      </div>
+    </div>
+    <!-- Copy -->
+    <div class="lg:w-1/2 reveal-l">
+      <span class="inline-block bg-blue-50 text-ba text-sm font-semibold px-4 py-1.5 rounded-full mb-4">Documentation & Sign-Off</span>
+      <h2 class="text-3xl lg:text-4xl font-black text-bt mb-6">Proof of work — captured in seconds</h2>
+      <p class="text-gray-500 text-lg mb-6 leading-relaxed">Before photos, after photos, digital signature — all tied to the job and saved permanently. When a client disputes work months later, you have everything you need.</p>
+      <ul class="space-y-4">
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Timestamped & GPS-tagged</span> — every photo is automatically stamped with time, date, and location</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Digital client sign-off</span> — capture a signature on-screen and it's attached to the completed work order instantly</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">One tap to invoice</span> — when the job is done, the invoice generates automatically from the completed checklist</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 3: Real-time owner view -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+    <!-- Mockup: Owner dashboard -->
+    <div class="lg:w-1/2 reveal-l">
+      <div class="bg-bt rounded-2xl p-6 shadow-2xl max-w-md mx-auto">
+        <p class="text-white/50 text-xs font-semibold uppercase mb-4">Live Crew View · Right Now</p>
+        <!-- Crew cards -->
+        <div class="space-y-3">
+          <div class="bg-white/8 rounded-xl p-3 flex items-center gap-3" style="background:rgba(255,255,255,0.07)">
+            <div class="w-9 h-9 rounded-full bg-ba flex items-center justify-center flex-shrink-0">
+              <span class="text-white text-xs font-bold">CM</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <p class="text-white font-semibold text-sm">Carlos M.</p>
+                <span class="bg-green-500/20 text-green-400 text-[9px] font-semibold px-2 py-0.5 rounded-full">On-Site</span>
+              </div>
+              <p class="text-white/50 text-xs">AC Repair · Johnson Residence</p>
+              <div class="flex items-center gap-2 mt-1">
+                <div class="flex-1 bg-white/10 rounded-full h-1.5">
+                  <div class="bg-ba h-1.5 rounded-full" style="width:60%"></div>
+                </div>
+                <span class="text-white/40 text-[9px]">3/5 steps</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white/8 rounded-xl p-3 flex items-center gap-3" style="background:rgba(255,255,255,0.07)">
+            <div class="w-9 h-9 rounded-full bg-purple-600 flex items-center justify-center flex-shrink-0">
+              <span class="text-white text-xs font-bold">TR</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <p class="text-white font-semibold text-sm">Tom R.</p>
+                <span class="bg-green-500/20 text-green-400 text-[9px] font-semibold px-2 py-0.5 rounded-full">On-Site</span>
+              </div>
+              <p class="text-white/50 text-xs">Panel Upgrade · Eastside Warehouse</p>
+              <div class="flex items-center gap-2 mt-1">
+                <div class="flex-1 bg-white/10 rounded-full h-1.5">
+                  <div class="bg-purple-500 h-1.5 rounded-full" style="width:85%"></div>
+                </div>
+                <span class="text-white/40 text-[9px]">5/6 steps</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white/8 rounded-xl p-3 flex items-center gap-3" style="background:rgba(255,255,255,0.07)">
+            <div class="w-9 h-9 rounded-full bg-yellow-600 flex items-center justify-center flex-shrink-0">
+              <span class="text-white text-xs font-bold">JK</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <p class="text-white font-semibold text-sm">Jake K.</p>
+                <span class="bg-yellow-500/20 text-yellow-400 text-[9px] font-semibold px-2 py-0.5 rounded-full">En Route</span>
+              </div>
+              <p class="text-white/50 text-xs">Duct Cleaning · Suncoast Offices</p>
+              <p class="text-white/30 text-[9px] mt-1">ETA: 12 min</p>
+            </div>
+          </div>
+          <div class="bg-white/8 rounded-xl p-3 flex items-center gap-3" style="background:rgba(255,255,255,0.07)">
+            <div class="w-9 h-9 rounded-full bg-gray-600 flex items-center justify-center flex-shrink-0">
+              <span class="text-white text-xs font-bold">LP</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <p class="text-white font-semibold text-sm">Lisa P.</p>
+                <span class="bg-blue-500/20 text-blue-400 text-[9px] font-semibold px-2 py-0.5 rounded-full">Complete</span>
+              </div>
+              <p class="text-white/50 text-xs">Tune-Up · Westfield Residence · $340 collected</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/10 flex justify-between text-sm">
+          <div class="text-center">
+            <p class="text-white font-bold text-lg">4</p>
+            <p class="text-white/40 text-xs">Active crews</p>
+          </div>
+          <div class="text-center">
+            <p class="text-green-400 font-bold text-lg">$1,860</p>
+            <p class="text-white/40 text-xs">Collected today</p>
+          </div>
+          <div class="text-center">
+            <p class="text-white font-bold text-lg">2</p>
+            <p class="text-white/40 text-xs">Jobs remaining</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Copy -->
+    <div class="lg:w-1/2 reveal-r">
+      <span class="inline-block bg-blue-50 text-ba text-sm font-semibold px-4 py-1.5 rounded-full mb-4">Owner Dashboard</span>
+      <h2 class="text-3xl lg:text-4xl font-black text-bt mb-6">See every crew, every job — in real time</h2>
+      <p class="text-gray-500 text-lg mb-6 leading-relaxed">No more "where is my guy?" — you see exactly where each technician is, what job they're on, how far along they are, and what's been collected. From your phone, on the go.</p>
+      <ul class="space-y-4">
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Live job progress</span> — see which checklist step each tech is on without calling them</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Instant notifications</span> — get alerted when a job is complete, a payment is collected, or a tech is running late</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-ba" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Revenue counter</span> — watch the day's revenue grow in real time as jobs are closed and payments collected</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section style="background:linear-gradient(135deg,#0A1F5C,#1A3A8F)" class="py-16">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal">
+      <p class="text-4xl font-black text-white mb-2">4.9★</p>
+      <p class="text-white/60">App Store rating</p>
+    </div>
+    <div class="reveal" style="animation-delay:.1s">
+      <p class="text-4xl font-black text-white mb-2">2 min</p>
+      <p class="text-white/60">Avg onboarding per tech</p>
+    </div>
+    <div class="reveal" style="animation-delay:.2s">
+      <p class="text-4xl font-black text-white mb-2">100%</p>
+      <p class="text-white/60">Offline capable</p>
+    </div>
+    <div class="reveal" style="animation-delay:.3s">
+      <p class="text-4xl font-black text-white mb-2">iOS + Android</p>
+      <p class="text-white/60">Free on all plans</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="py-24 bg-bl">
+  <div class="max-w-3xl mx-auto px-6 text-center reveal">
+    <div class="flex justify-center mb-6">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-bd to-bm flex items-center justify-center">
+        <span class="text-white font-black text-xl">MH</span>
+      </div>
+    </div>
+    <blockquote class="text-2xl font-bold text-bt leading-snug mb-6">"My techs used to call me 10 times a day. Now I know exactly where everyone is, what they're doing, and how much we've made — without picking up the phone."</blockquote>
+    <p class="text-gray-500 font-semibold">Marcus H. · MH Electric · Tampa, FL</p>
+    <div class="flex justify-center gap-1 mt-3">
+      <span class="text-yellow-400">★★★★★</span>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED FEATURES -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-2xl font-black text-bt mb-8 text-center reveal">Works seamlessly with</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <a href="scheduling.html" class="ch border border-gray-200 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">📅</div>
+        <div>
+          <p class="font-bold text-bt">Scheduling & Dispatch</p>
+          <p class="text-gray-400 text-sm">Jobs land in the app the moment they're assigned</p>
+        </div>
+      </a>
+      <a href="job-management.html" class="ch border border-gray-200 rounded-2xl p-6 flex items-center gap-4 reveal" style="animation-delay:.1s">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">💼</div>
+        <div>
+          <p class="font-bold text-bt">Job Management</p>
+          <p class="text-gray-400 text-sm">Every update in the field syncs instantly to the office</p>
+        </div>
+      </a>
+      <a href="invoicing.html" class="ch border border-gray-200 rounded-2xl p-6 flex items-center gap-4 reveal" style="animation-delay:.2s">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">🧾</div>
+        <div>
+          <p class="font-bold text-bt">Invoicing</p>
+          <p class="text-gray-400 text-sm">Complete a job, send the invoice — right from the app</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-20 bg-bl">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="text-3xl font-black text-bt mb-10 text-center reveal">Frequently asked questions</h2>
+    <div class="space-y-2 reveal">
+      <div class="acc-b bg-white rounded-2xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">Does the app work without internet? <span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button>
+        <div class="acc-t px-5 pb-5 text-gray-500 leading-relaxed">Yes — full offline mode. Technicians can view job details, complete checklists, add notes, and take photos with no signal. Everything syncs automatically when they reconnect.</div>
+      </div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">Is the mobile app included in my plan? <span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button>
+        <div class="acc-t px-5 pb-5 text-gray-500 leading-relaxed">Yes, the MX Build mobile app (iOS and Android) is free for all plans, including the free trial. You can add unlimited technicians in the field — each seat in your plan gets full app access.</div>
+      </div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">How long does it take to train a technician? <span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button>
+        <div class="acc-t px-5 pb-5 text-gray-500 leading-relaxed">Most technicians are fully comfortable within 2 minutes. We designed the field view to be dead-simple — techs see their jobs for the day, tap check-in, follow the checklist, take photos, and collect payment. No training required.</div>
+      </div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">Can technicians see each other's jobs? <span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button>
+        <div class="acc-t px-5 pb-5 text-gray-500 leading-relaxed">No — each technician only sees the jobs assigned to them. Owners and office staff can see all jobs and all crew locations. You control permissions by role.</div>
+      </div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">Can techs collect payments in the field? <span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button>
+        <div class="acc-t px-5 pb-5 text-gray-500 leading-relaxed">Yes. Once a job is marked complete, the tech can send the client a payment link via SMS right from the app. Clients pay in seconds — card or ACH. Funds appear in your account within 1–2 business days.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#0A1F5C 0%,#1A3A8F 60%,#2563EB 100%)" class="py-24">
+  <div class="max-w-3xl mx-auto px-6 text-center reveal">
+    <h2 class="text-4xl font-black text-white mb-6">Give your crew the app they'll actually use</h2>
+    <p class="text-white/70 text-lg mb-10">Start your free 14-day trial — no credit card required. App download included.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="pricing.html" class="pcta bg-white text-bd font-bold px-8 py-4 rounded-full text-base hover:bg-gray-50 transition">Start Free Trial</a>
+      <a href="contact.html" class="border border-white/30 text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-full text-base transition">Schedule a Demo</a>
+    </div>
+    <div class="flex justify-center gap-8 mt-10">
+      <div class="flex items-center gap-2 text-white/60 text-sm"><svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>No credit card required</div>
+      <div class="flex items-center gap-2 text-white/60 text-sm"><svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Setup in under 10 min</div>
+      <div class="flex items-center gap-2 text-white/60 text-sm"><svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Cancel anytime</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-bt text-white py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-12">
+      <div class="col-span-2 lg:col-span-1">
+        <a href="index.html" class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563EB,#1A3A8F)">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="font-black text-lg tracking-tight">MX Build</span>
+        </a>
+        <p class="text-white/40 text-sm leading-relaxed">AI-powered field service management for US trade businesses.</p>
+      </div>
+      <div>
+        <p class="font-bold text-sm mb-4">Product</p>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li><a href="theo-ai.html" class="hover:text-white transition">Theo AI</a></li>
+          <li><a href="job-management.html" class="hover:text-white transition">Job Management</a></li>
+          <li><a href="scheduling.html" class="hover:text-white transition">Scheduling</a></li>
+          <li><a href="estimates.html" class="hover:text-white transition">Estimates</a></li>
+          <li><a href="invoicing.html" class="hover:text-white transition">Invoicing</a></li>
+          <li><a href="smartpay.html" class="hover:text-white transition">SmartPay</a></li>
+          <li><a href="reporting.html" class="hover:text-white transition">Reporting</a></li>
+          <li><a href="mobile-app.html" class="hover:text-white transition font-semibold text-white/80">Mobile App</a></li>
+          <li><a href="integrations.html" class="hover:text-white transition">Integrations</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-bold text-sm mb-4">Industries</p>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li><a href="electrical.html" class="hover:text-white transition">Electrical</a></li>
+          <li><a href="plumbing.html" class="hover:text-white transition">Plumbing</a></li>
+          <li><a href="hvac.html" class="hover:text-white transition">HVAC</a></li>
+          <li><a href="roofing.html" class="hover:text-white transition">Roofing</a></li>
+          <li><a href="remodeling.html" class="hover:text-white transition">Remodeling</a></li>
+          <li><a href="all-industries.html" class="hover:text-white transition">All Industries →</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-bold text-sm mb-4">Company</p>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li><a href="about.html" class="hover:text-white transition">About</a></li>
+          <li><a href="customer-stories.html" class="hover:text-white transition">Customer Stories</a></li>
+          <li><a href="resources.html" class="hover:text-white transition">Blog & Guides</a></li>
+          <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/30">
+      <p>© 2025 MX Build. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white transition">Privacy</a>
+        <a href="#" class="hover:text-white transition">Terms</a>
+        <a href="#" class="hover:text-white transition">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const el=x.target,d=parseFloat(el.style.animationDelay||0)*1000;setTimeout(()=>el.classList.add('visible'),d);ro.unobserve(el);}}),{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>80));
+// Accordion
+document.querySelectorAll('.acc-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const b=btn.closest('.acc-b');
+    const wasOpen=b.classList.contains('open');
+    document.querySelectorAll('.acc-b').forEach(x=>x.classList.remove('open'));
+    if(!wasOpen)b.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>

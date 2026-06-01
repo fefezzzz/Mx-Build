@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Integrations – MX Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bd:'#0A1F5C',bm:'#1A3A8F',ba:'#2563EB',bl:'#F4F6FA',bt:'#1A1A2E'},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+<style>
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.4)}50%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .5s ease,transform .5s ease}.reveal-l.visible{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .5s ease}.reveal-r.visible{opacity:1;transform:translateX(0)}
+.pcta{animation:pulse2 2.2s infinite}
+#nav{transition:background .3s,box-shadow .3s}#nav.sc{background:#fff!important;box-shadow:0 1px 20px rgba(0,0,0,.08)}
+#nav.sc .nl{color:#1A1A2E!important}#nav.sc .gb{border-color:#d1d5db!important;color:#1A1A2E!important}
+.ch{transition:transform .25s,box-shadow .25s}.ch:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.int-card{transition:transform .25s,box-shadow .25s,border-color .25s}.int-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.08);border-color:#2563EB}
+.tab-btn{transition:all .2s}.tab-btn.active{background:#2563EB;color:#fff}
+</style>
+</head>
+<body class="font-sans bg-white text-bt antialiased">
+
+<!-- NAV -->
+<nav id="nav" x-data="{prod:false,ind:false,res:false}" class="fixed w-full z-50 top-0" style="background:transparent">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563EB,#1A3A8F)">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <span class="font-black text-lg text-white nl tracking-tight">MX Build</span>
+    </a>
+    <div class="hidden lg:flex items-center gap-1">
+      <div class="relative" @mouseenter="prod=true" @mouseleave="prod=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Products<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="prod" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[640px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 grid grid-cols-2 gap-1">
+          <a href="theo-ai.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🤖</span>Theo AI Assistant</a>
+          <a href="job-management.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">💼</span>Job Management</a>
+          <a href="scheduling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📅</span>Scheduling & Dispatch</a>
+          <a href="estimates.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📋</span>Estimates & Proposals</a>
+          <a href="invoicing.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🧾</span>Invoicing</a>
+          <a href="smartpay.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">💳</span>SmartPay Payments</a>
+          <a href="accounts-receivable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📈</span>Accounts Receivable</a>
+          <a href="accounts-payable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📤</span>Accounts Payable</a>
+          <a href="reporting.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📊</span>Reporting & Insights</a>
+          <a href="mobile-app.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📱</span>Mobile App</a>
+          <a href="integrations.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-bl text-sm text-bt font-semibold"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🔗</span>Integrations</a>
+        </div>
+      </div>
+      <div class="relative" @mouseenter="ind=true" @mouseleave="ind=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Industries<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="ind" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 grid grid-cols-2 gap-1">
+          <a href="electrical.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">⚡ Electrical</a>
+          <a href="plumbing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔧 Plumbing</a>
+          <a href="hvac.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">❄️ HVAC</a>
+          <a href="roofing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🏠 Roofing</a>
+          <a href="remodeling.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔨 Remodeling</a>
+          <a href="concrete.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🏗️ Concrete</a>
+          <a href="landscaping.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🌿 Landscaping</a>
+          <a href="cleaning.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">✨ Cleaning</a>
+          <a href="handyman.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🛠️ Handyman</a>
+          <a href="painting.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🎨 Painting</a>
+        </div>
+      </div>
+      <div class="relative" @mouseenter="res=true" @mouseleave="res=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Resources<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="res" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 flex flex-col gap-1">
+          <a href="customer-stories.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">Customer Stories</a>
+          <a href="resources.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">Blog & Guides</a>
+          <a href="pricing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">Pricing</a>
+          <a href="about.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">About Us</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2">Pricing</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="gb hidden lg:inline-flex nl text-white/90 hover:text-white text-sm font-medium border border-white/30 px-4 py-2 rounded-full transition">Schedule Demo</a>
+      <a href="pricing.html" class="pcta bg-ba hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-full transition">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:linear-gradient(140deg,#0A1F5C 0%,#1A3A8F 55%,#1e4db5 100%);padding-top:96px" class="relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:56px 56px"></div>
+  <div class="max-w-7xl mx-auto px-6 py-20 text-center">
+    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm text-white/80 mb-6 reveal">
+      <span class="w-2 h-2 rounded-full bg-green-400"></span>30+ integrations · Native two-way sync
+    </div>
+    <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-6 reveal">
+      MX Build plays well<br>
+      <span style="-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#60a5fa,#a78bfa);display:inline">with your whole stack</span>
+    </h1>
+    <p class="text-lg text-white/70 mb-10 max-w-2xl mx-auto reveal">Connect your accounting, payments, calendar, and marketing tools in minutes — no IT team, no CSV exports, no double entry. Ever.</p>
+    <!-- Integration logo strip -->
+    <div class="flex flex-wrap justify-center gap-3 mb-10 reveal">
+      <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3 flex items-center gap-2 backdrop-blur">
+        <div class="w-7 h-7 rounded bg-green-500 flex items-center justify-center"><span class="text-white text-xs font-black">QB</span></div>
+        <span class="text-white text-sm font-medium">QuickBooks</span>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3 flex items-center gap-2 backdrop-blur">
+        <div class="w-7 h-7 rounded bg-purple-600 flex items-center justify-center"><span class="text-white text-xs font-black">S</span></div>
+        <span class="text-white text-sm font-medium">Stripe</span>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3 flex items-center gap-2 backdrop-blur">
+        <div class="w-7 h-7 rounded bg-blue-500 flex items-center justify-center"><span class="text-white text-xs font-black">G</span></div>
+        <span class="text-white text-sm font-medium">Google Cal</span>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3 flex items-center gap-2 backdrop-blur">
+        <div class="w-7 h-7 rounded bg-red-500 flex items-center justify-center"><span class="text-white text-xs font-black">GM</span></div>
+        <span class="text-white text-sm font-medium">Gmail</span>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3 flex items-center gap-2 backdrop-blur">
+        <div class="w-7 h-7 rounded bg-orange-500 flex items-center justify-center"><span class="text-white text-xs font-black">SQ</span></div>
+        <span class="text-white text-sm font-medium">Square</span>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3 flex items-center gap-2 backdrop-blur">
+        <div class="w-7 h-7 rounded bg-blue-700 flex items-center justify-center"><span class="text-white text-xs font-black">ZP</span></div>
+        <span class="text-white text-sm font-medium">Zapier</span>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3 flex items-center gap-2 backdrop-blur">
+        <div class="w-7 h-7 rounded bg-sky-500 flex items-center justify-center"><span class="text-white text-xs font-black">TW</span></div>
+        <span class="text-white text-sm font-medium">Thumbtack</span>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3 flex items-center gap-2 backdrop-blur">
+        <span class="text-white text-sm font-medium">+23 more</span>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+      <a href="pricing.html" class="pcta bg-ba hover:bg-blue-600 text-white font-bold px-7 py-3.5 rounded-full text-base transition">Start Free Trial</a>
+      <a href="contact.html" class="border border-white/30 text-white hover:bg-white/10 font-semibold px-7 py-3.5 rounded-full text-base transition">Schedule a Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="py-20 bg-bl">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <h2 class="text-3xl font-black text-bt mb-4">Stop living in spreadsheets and copy-paste hell</h2>
+      <p class="text-gray-500 max-w-xl mx-auto">Every integration in MX Build is native, two-way, and built specifically for trade businesses — not bolted on.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-2xl p-8 ch reveal" style="animation-delay:.1s">
+        <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7h12m0 0l-4-4m4 4l-4 4M4 17h12m0 0l-4-4m4 4l-4 4"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-bt mb-3">True Two-Way Sync</h3>
+        <p class="text-gray-500 leading-relaxed">Data flows both ways — a payment in MX Build updates QuickBooks instantly, and a new contact in your CRM appears in MX Build automatically. No manual reconciliation.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-8 ch reveal" style="animation-delay:.2s">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-ba" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-bt mb-3">One-Click Connect</h3>
+        <p class="text-gray-500 leading-relaxed">No API keys, no developers, no IT tickets. Log in to your existing account, authorize MX Build, and you're live. Most integrations take under 2 minutes to set up.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-8 ch reveal" style="animation-delay:.3s">
+        <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-bt mb-3">Built for Trades</h3>
+        <p class="text-gray-500 leading-relaxed">Generic integrations map wrong fields and break your workflow. Ours are purpose-built — job codes, line items, subcontractors, retainage — all mapped correctly for field service businesses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATION DIRECTORY -->
+<section class="py-24 bg-white" x-data="{cat:'all'}">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-10 reveal">
+      <h2 class="text-3xl font-black text-bt mb-4">Browse all integrations</h2>
+      <p class="text-gray-500 max-w-xl mx-auto">Filter by category to find the tools you already use.</p>
+    </div>
+    <!-- Category tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-12 reveal">
+      <button @click="cat='all'" :class="cat==='all'?'active':''" class="tab-btn bg-gray-100 text-bt text-sm font-semibold px-5 py-2 rounded-full">All</button>
+      <button @click="cat='accounting'" :class="cat==='accounting'?'active':''" class="tab-btn bg-gray-100 text-bt text-sm font-semibold px-5 py-2 rounded-full">Accounting</button>
+      <button @click="cat='payments'" :class="cat==='payments'?'active':''" class="tab-btn bg-gray-100 text-bt text-sm font-semibold px-5 py-2 rounded-full">Payments</button>
+      <button @click="cat='calendar'" :class="cat==='calendar'?'active':''" class="tab-btn bg-gray-100 text-bt text-sm font-semibold px-5 py-2 rounded-full">Calendar</button>
+      <button @click="cat='leads'" :class="cat==='leads'?'active':''" class="tab-btn bg-gray-100 text-bt text-sm font-semibold px-5 py-2 rounded-full">Leads & CRM</button>
+      <button @click="cat='comms'" :class="cat==='comms'?'active':''" class="tab-btn bg-gray-100 text-bt text-sm font-semibold px-5 py-2 rounded-full">Communication</button>
+      <button @click="cat='automation'" :class="cat==='automation'?'active':''" class="tab-btn bg-gray-100 text-bt text-sm font-semibold px-5 py-2 rounded-full">Automation</button>
+    </div>
+
+    <!-- Integration cards grid -->
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 reveal">
+
+      <!-- Accounting -->
+      <div x-show="cat==='all'||cat==='accounting'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center"><span class="text-green-700 font-black text-sm">QB</span></div>
+          <span class="bg-blue-50 text-ba text-xs font-semibold px-2 py-0.5 rounded-full">Featured</span>
+        </div>
+        <h4 class="font-bold text-bt mb-1">QuickBooks Online</h4>
+        <p class="text-gray-400 text-sm mb-3">Sync invoices, payments, expenses, and clients — fully automatic, both ways.</p>
+        <span class="text-xs text-gray-400 font-medium">Accounting</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='accounting'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center"><span class="text-teal-700 font-black text-sm">XR</span></div>
+          <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full">Popular</span>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Xero</h4>
+        <p class="text-gray-400 text-sm mb-3">Sync invoices, bills, and contacts with Xero in real time.</p>
+        <span class="text-xs text-gray-400 font-medium">Accounting</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='accounting'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><span class="text-blue-700 font-black text-sm">FW</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">FreshBooks</h4>
+        <p class="text-gray-400 text-sm mb-3">Push completed jobs and invoices to FreshBooks automatically.</p>
+        <span class="text-xs text-gray-400 font-medium">Accounting</span>
+      </div>
+
+      <!-- Payments -->
+      <div x-show="cat==='all'||cat==='payments'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center"><span class="text-purple-700 font-black text-sm">S</span></div>
+          <span class="bg-blue-50 text-ba text-xs font-semibold px-2 py-0.5 rounded-full">Featured</span>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Stripe</h4>
+        <p class="text-gray-400 text-sm mb-3">Accept cards, ACH, and wallets via Stripe — payments auto-match to jobs.</p>
+        <span class="text-xs text-gray-400 font-medium">Payments</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='payments'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center"><span class="text-orange-700 font-black text-sm">SQ</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Square</h4>
+        <p class="text-gray-400 text-sm mb-3">Connect Square for in-person card payments on the job site.</p>
+        <span class="text-xs text-gray-400 font-medium">Payments</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='payments'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><span class="text-blue-700 font-black text-sm">PP</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">PayPal</h4>
+        <p class="text-gray-400 text-sm mb-3">Send PayPal payment links directly from invoices in MX Build.</p>
+        <span class="text-xs text-gray-400 font-medium">Payments</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='payments'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center"><span class="text-green-700 font-black text-sm">AF</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Affirm / GreenSky</h4>
+        <p class="text-gray-400 text-sm mb-3">Offer client financing directly from your estimates and invoices.</p>
+        <span class="text-xs text-gray-400 font-medium">Payments · Financing</span>
+      </div>
+
+      <!-- Calendar -->
+      <div x-show="cat==='all'||cat==='calendar'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><span class="text-blue-700 font-black text-sm">GC</span></div>
+          <span class="bg-blue-50 text-ba text-xs font-semibold px-2 py-0.5 rounded-full">Featured</span>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Google Calendar</h4>
+        <p class="text-gray-400 text-sm mb-3">Every scheduled job appears in Google Calendar — and vice versa, in real time.</p>
+        <span class="text-xs text-gray-400 font-medium">Calendar</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='calendar'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><span class="text-blue-700 font-black text-sm">OL</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Outlook Calendar</h4>
+        <p class="text-gray-400 text-sm mb-3">Sync scheduled jobs to Microsoft Outlook for owner and office staff visibility.</p>
+        <span class="text-xs text-gray-400 font-medium">Calendar</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='calendar'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-sky-100 flex items-center justify-center"><span class="text-sky-700 font-black text-sm">AC</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Apple Calendar</h4>
+        <p class="text-gray-400 text-sm mb-3">iCal-compatible feed keeps all jobs visible on your Apple devices.</p>
+        <span class="text-xs text-gray-400 font-medium">Calendar</span>
+      </div>
+
+      <!-- Leads & CRM -->
+      <div x-show="cat==='all'||cat==='leads'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-sky-100 flex items-center justify-center"><span class="text-sky-700 font-black text-sm">TT</span></div>
+          <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full">Popular</span>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Thumbtack</h4>
+        <p class="text-gray-400 text-sm mb-3">New Thumbtack leads auto-import as jobs in MX Build — zero copy-paste.</p>
+        <span class="text-xs text-gray-400 font-medium">Leads</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='leads'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center"><span class="text-green-700 font-black text-sm">HA</span></div>
+          <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full">Popular</span>
+        </div>
+        <h4 class="font-bold text-bt mb-1">HomeAdvisor / Angi</h4>
+        <p class="text-gray-400 text-sm mb-3">Capture inbound leads from Angi directly into your MX Build pipeline.</p>
+        <span class="text-xs text-gray-400 font-medium">Leads</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='leads'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center"><span class="text-red-700 font-black text-sm">YP</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Yelp for Business</h4>
+        <p class="text-gray-400 text-sm mb-3">Route Yelp inquiries to MX Build as job leads automatically.</p>
+        <span class="text-xs text-gray-400 font-medium">Leads</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='leads'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center"><span class="text-orange-700 font-black text-sm">HC</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">HubSpot CRM</h4>
+        <p class="text-gray-400 text-sm mb-3">Sync contacts and deal stages between HubSpot and MX Build jobs.</p>
+        <span class="text-xs text-gray-400 font-medium">CRM</span>
+      </div>
+
+      <!-- Communication -->
+      <div x-show="cat==='all'||cat==='comms'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center"><span class="text-red-700 font-black text-sm">GM</span></div>
+          <span class="bg-blue-50 text-ba text-xs font-semibold px-2 py-0.5 rounded-full">Featured</span>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Gmail</h4>
+        <p class="text-gray-400 text-sm mb-3">Send estimates, invoices, and job confirmations via your Gmail address.</p>
+        <span class="text-xs text-gray-400 font-medium">Communication</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='comms'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><span class="text-blue-700 font-black text-sm">OT</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Outlook / Office 365</h4>
+        <p class="text-gray-400 text-sm mb-3">Send client-facing documents from your Outlook business email.</p>
+        <span class="text-xs text-gray-400 font-medium">Communication</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='comms'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center"><span class="text-pink-700 font-black text-sm">TW</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Twilio SMS</h4>
+        <p class="text-gray-400 text-sm mb-3">Send appointment reminders, job updates, and payment links via your own number.</p>
+        <span class="text-xs text-gray-400 font-medium">Communication</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='comms'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center"><span class="text-green-700 font-black text-sm">WA</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">WhatsApp Business</h4>
+        <p class="text-gray-400 text-sm mb-3">Send job confirmations and follow-ups over WhatsApp from within MX Build.</p>
+        <span class="text-xs text-gray-400 font-medium">Communication</span>
+      </div>
+
+      <!-- Automation -->
+      <div x-show="cat==='all'||cat==='automation'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center"><span class="text-orange-700 font-black text-sm">ZP</span></div>
+          <span class="bg-blue-50 text-ba text-xs font-semibold px-2 py-0.5 rounded-full">Featured</span>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Zapier</h4>
+        <p class="text-gray-400 text-sm mb-3">Connect MX Build to 5,000+ apps via Zapier automations — no code needed.</p>
+        <span class="text-xs text-gray-400 font-medium">Automation</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='automation'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><span class="text-blue-700 font-black text-sm">MA</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">Make (Integromat)</h4>
+        <p class="text-gray-400 text-sm mb-3">Build advanced multi-step automations with MX Build as a trigger or action.</p>
+        <span class="text-xs text-gray-400 font-medium">Automation</span>
+      </div>
+
+      <div x-show="cat==='all'||cat==='automation'" class="int-card border border-gray-200 rounded-2xl p-5 cursor-default">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center"><span class="text-gray-700 font-black text-sm">API</span></div>
+        </div>
+        <h4 class="font-bold text-bt mb-1">REST API</h4>
+        <p class="text-gray-400 text-sm mb-3">Full developer API with webhooks — build custom integrations with any system.</p>
+        <span class="text-xs text-gray-400 font-medium">Developer</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUICKBOOKS DEEP DIVE -->
+<section class="py-24 bg-bl">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+    <div class="lg:w-1/2 reveal-l">
+      <!-- QB sync UI -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-green-500 flex items-center justify-center"><span class="text-white font-black text-xs">QB</span></div>
+            <div>
+              <p class="font-bold text-bt text-sm">QuickBooks Sync</p>
+              <p class="text-gray-400 text-xs">Last synced: 2 minutes ago</p>
+            </div>
+          </div>
+          <span class="flex items-center gap-1.5 text-green-600 text-xs font-semibold bg-green-50 px-3 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Live</span>
+        </div>
+        <div class="divide-y divide-gray-50">
+          <div class="flex items-center gap-4 px-6 py-3">
+            <svg class="w-8 h-8 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="flex-1">
+              <p class="text-sm font-semibold text-bt">INV-1042 · $1,280.00</p>
+              <p class="text-xs text-gray-400">Johnson Residence → QuickBooks Invoice #4821</p>
+            </div>
+            <span class="text-xs text-gray-400">Just now</span>
+          </div>
+          <div class="flex items-center gap-4 px-6 py-3">
+            <svg class="w-8 h-8 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="flex-1">
+              <p class="text-sm font-semibold text-bt">Payment received · $640.00</p>
+              <p class="text-xs text-gray-400">ACH from Eastside Warehouse → QB Payment applied</p>
+            </div>
+            <span class="text-xs text-gray-400">4 min ago</span>
+          </div>
+          <div class="flex items-center gap-4 px-6 py-3">
+            <svg class="w-8 h-8 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="flex-1">
+              <p class="text-sm font-semibold text-bt">Bill #PO-0091 · $320.00</p>
+              <p class="text-xs text-gray-400">Ferguson Supply → QB Vendor Bill created</p>
+            </div>
+            <span class="text-xs text-gray-400">11 min ago</span>
+          </div>
+          <div class="flex items-center gap-4 px-6 py-3">
+            <svg class="w-8 h-8 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="flex-1">
+              <p class="text-sm font-semibold text-bt">New client synced</p>
+              <p class="text-xs text-gray-400">Mary Johnson added in MX Build → QB Customer created</p>
+            </div>
+            <span class="text-xs text-gray-400">1 hr ago</span>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 flex items-center justify-between">
+          <p class="text-gray-400 text-xs">412 records synced this month · 0 errors</p>
+          <button class="text-ba text-xs font-semibold hover:underline">View full log →</button>
+        </div>
+      </div>
+    </div>
+    <div class="lg:w-1/2 reveal-r">
+      <span class="inline-block bg-green-50 text-green-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">QuickBooks Online</span>
+      <h2 class="text-3xl lg:text-4xl font-black text-bt mb-6">Your books, always in sync — automatically</h2>
+      <p class="text-gray-500 text-lg mb-6 leading-relaxed">MX Build's QuickBooks integration is the deepest in the industry. Every invoice, payment, bill, and customer record syncs instantly in both directions. No exports, no imports, no reconciliation headaches at month-end.</p>
+      <ul class="space-y-4">
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-green-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Invoices & payments</span> — created in MX Build, live in QuickBooks within seconds</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-green-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Job cost mapping</span> — expenses are coded to the right QB class, location, and customer</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-green-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Vendor bills</span> — POs and supplier invoices flow directly into QB as payables</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-green-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <div><span class="font-semibold text-bt">Zero manual entry</span> — your bookkeeper reviews, not re-enters</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REQUEST AN INTEGRATION -->
+<section class="py-20 bg-white">
+  <div class="max-w-3xl mx-auto px-6 text-center reveal">
+    <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-6">
+      <svg class="w-7 h-7 text-ba" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+    </div>
+    <h2 class="text-3xl font-black text-bt mb-4">Don't see your tool?</h2>
+    <p class="text-gray-500 text-lg mb-8">We add new integrations every month based on customer requests. If you use a tool we don't support yet, let us know — we prioritize the most-requested ones.</p>
+    <a href="contact.html" class="inline-flex items-center gap-2 bg-ba hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-full transition">Request an Integration</a>
+    <p class="text-gray-400 text-sm mt-4">Or use our REST API and Zapier to connect anything today</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="background:linear-gradient(135deg,#0A1F5C,#1A3A8F)" class="py-16">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal"><p class="text-4xl font-black text-white mb-2">30+</p><p class="text-white/60">Native integrations</p></div>
+    <div class="reveal" style="animation-delay:.1s"><p class="text-4xl font-black text-white mb-2">&lt;2 min</p><p class="text-white/60">Average setup time</p></div>
+    <div class="reveal" style="animation-delay:.2s"><p class="text-4xl font-black text-white mb-2">0</p><p class="text-white/60">Manual data entry required</p></div>
+    <div class="reveal" style="animation-delay:.3s"><p class="text-4xl font-black text-white mb-2">99.9%</p><p class="text-white/60">Sync uptime</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="py-24 bg-bl">
+  <div class="max-w-3xl mx-auto px-6 text-center reveal">
+    <div class="flex justify-center mb-6">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-bd to-bm flex items-center justify-center">
+        <span class="text-white font-black text-xl">SR</span>
+      </div>
+    </div>
+    <blockquote class="text-2xl font-bold text-bt leading-snug mb-6">"The QuickBooks sync alone saved us 6 hours a week. Our bookkeeper used to re-enter every invoice manually. Now she just reviews what's already there."</blockquote>
+    <p class="text-gray-500 font-semibold">Sandra R. · Riverside Plumbing · Austin, TX</p>
+    <div class="flex justify-center gap-1 mt-3"><span class="text-yellow-400">★★★★★</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#0A1F5C 0%,#1A3A8F 60%,#2563EB 100%)" class="py-24">
+  <div class="max-w-3xl mx-auto px-6 text-center reveal">
+    <h2 class="text-4xl font-black text-white mb-6">Connect your tools in minutes</h2>
+    <p class="text-white/70 text-lg mb-10">Start your free 14-day trial and connect QuickBooks, Google Calendar, and your lead sources on day one.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="pricing.html" class="pcta bg-white text-bd font-bold px-8 py-4 rounded-full text-base hover:bg-gray-50 transition">Start Free Trial</a>
+      <a href="contact.html" class="border border-white/30 text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-full text-base transition">Schedule a Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-bt text-white py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-12">
+      <div class="col-span-2 lg:col-span-1">
+        <a href="index.html" class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563EB,#1A3A8F)">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="font-black text-lg tracking-tight">MX Build</span>
+        </a>
+        <p class="text-white/40 text-sm leading-relaxed">AI-powered field service management for US trade businesses.</p>
+      </div>
+      <div>
+        <p class="font-bold text-sm mb-4">Product</p>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li><a href="theo-ai.html" class="hover:text-white transition">Theo AI</a></li>
+          <li><a href="job-management.html" class="hover:text-white transition">Job Management</a></li>
+          <li><a href="scheduling.html" class="hover:text-white transition">Scheduling</a></li>
+          <li><a href="estimates.html" class="hover:text-white transition">Estimates</a></li>
+          <li><a href="invoicing.html" class="hover:text-white transition">Invoicing</a></li>
+          <li><a href="smartpay.html" class="hover:text-white transition">SmartPay</a></li>
+          <li><a href="reporting.html" class="hover:text-white transition">Reporting</a></li>
+          <li><a href="mobile-app.html" class="hover:text-white transition">Mobile App</a></li>
+          <li><a href="integrations.html" class="hover:text-white transition font-semibold text-white/80">Integrations</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-bold text-sm mb-4">Industries</p>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li><a href="electrical.html" class="hover:text-white transition">Electrical</a></li>
+          <li><a href="plumbing.html" class="hover:text-white transition">Plumbing</a></li>
+          <li><a href="hvac.html" class="hover:text-white transition">HVAC</a></li>
+          <li><a href="roofing.html" class="hover:text-white transition">Roofing</a></li>
+          <li><a href="remodeling.html" class="hover:text-white transition">Remodeling</a></li>
+          <li><a href="all-industries.html" class="hover:text-white transition">All Industries →</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-bold text-sm mb-4">Company</p>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li><a href="about.html" class="hover:text-white transition">About</a></li>
+          <li><a href="customer-stories.html" class="hover:text-white transition">Customer Stories</a></li>
+          <li><a href="resources.html" class="hover:text-white transition">Blog & Guides</a></li>
+          <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/30">
+      <p>© 2025 MX Build. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white transition">Privacy</a>
+        <a href="#" class="hover:text-white transition">Terms</a>
+        <a href="#" class="hover:text-white transition">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const el=x.target,d=parseFloat(el.style.animationDelay||0)*1000;setTimeout(()=>el.classList.add('visible'),d);ro.unobserve(el);}}),{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>80));
+</script>
+</body>
+</html>

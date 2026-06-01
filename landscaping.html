@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Landscaping Contractors – MX Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bd:'#0A1F5C',bm:'#1A3A8F',ba:'#2563EB',bl:'#F4F6FA',bt:'#1A1A2E'},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+<style>
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.4)}50%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .5s ease,transform .5s ease}.reveal-l.visible{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .5s ease}.reveal-r.visible{opacity:1;transform:translateX(0)}
+.pcta{animation:pulse2 2.2s infinite}
+#nav{transition:background .3s,box-shadow .3s}#nav.sc{background:#fff!important;box-shadow:0 1px 20px rgba(0,0,0,.08)}
+#nav.sc .nl{color:#1A1A2E!important}#nav.sc .gb{border-color:#d1d5db!important;color:#1A1A2E!important}
+.ch{transition:transform .25s,box-shadow .25s}.ch:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+</style>
+</head>
+<body class="font-sans bg-white text-bt antialiased">
+<nav id="nav" x-data="{prod:false,ind:false,res:false}" class="fixed w-full z-50 top-0" style="background:transparent">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="index.html" class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563EB,#1A3A8F)"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="font-black text-lg text-white nl tracking-tight">MX Build</span></a>
+    <div class="hidden lg:flex items-center gap-1">
+      <div class="relative" @mouseenter="prod=true" @mouseleave="prod=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Product<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="prod" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[680px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 grid grid-cols-2 gap-1">
+          <a href="theo-ai.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🤖</span>Theo AI Assistant</a>
+          <a href="job-management.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">💼</span>Job Management</a>
+          <a href="scheduling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📅</span>Scheduling & Dispatch</a>
+          <a href="estimates.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📋</span>Estimates & Proposals</a>
+          <a href="invoicing.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🧾</span>Invoicing</a>
+          <a href="smartpay.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">💳</span>SmartPay Payments</a>
+          <a href="accounts-receivable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📥</span>Accounts Receivable</a>
+          <a href="accounts-payable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📤</span>Accounts Payable</a>
+          <a href="reporting.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📊</span>Reporting & Profitability</a>
+          <a href="mobile-app.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📱</span>Mobile App</a>
+          <a href="integrations.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🔗</span>Integrations</a>
+          <a href="all-features.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-gray-100 flex items-center justify-center">⚙️</span>All Features →</a>
+        </div>
+      </div>
+      <div class="relative" @mouseenter="ind=true" @mouseleave="ind=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Industries<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="ind" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 grid grid-cols-2 gap-1">
+          <a href="general-contractors.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🏗️ General Contractors</a>
+          <a href="trade-partners.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🤝 Trade Partners/Subs</a>
+          <a href="electrical.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">⚡ Electrical</a>
+          <a href="plumbing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔧 Plumbing</a>
+          <a href="hvac.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">❄️ HVAC</a>
+          <a href="roofing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🏠 Roofing</a>
+          <a href="remodeling.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔨 Remodeling</a>
+          <a href="concrete.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🪨 Concrete</a>
+          <a href="landscaping.html" class="px-3 py-2 rounded-lg bg-bl text-sm text-bt font-semibold">🌿 Landscaping</a>
+          <a href="cleaning.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🧹 Cleaning</a>
+          <a href="handyman.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔩 Handyman</a>
+          <a href="painting.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🎨 Painting</a>
+          <a href="all-industries.html" class="col-span-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium text-center">All Industries →</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2">Pricing</a>
+      <div class="relative" @mouseenter="res=true" @mouseleave="res=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Resources<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="res" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-52 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 flex flex-col gap-1">
+          <a href="resources.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">📝 Blog & Guides</a>
+          <a href="customer-stories.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">⭐ Customer Stories</a>
+          <a href="#" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">❓ Help Center</a>
+          <a href="contact.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">💬 Contact</a>
+        </div>
+      </div>
+      <a href="about.html" class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2">About</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#" class="nl hidden lg:inline-flex text-white/70 hover:text-white text-sm font-medium px-3 py-2 transition">Log in</a>
+      <a href="pricing.html" class="pcta bg-ba hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-full transition">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<section style="background:linear-gradient(140deg,#0A1F5C 0%,#1A3A8F 55%,#1e4db5 100%);padding-top:96px" class="relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:56px 56px"></div>
+  <div class="max-w-7xl mx-auto px-6 py-20 text-center">
+    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm text-white/80 mb-6 reveal"><span class="text-xl">🌿</span> Built for Landscaping Contractors</div>
+    <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-6 reveal">Grow your landscape business<br><span style="-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#60a5fa,#a78bfa);display:inline">without the paperwork jungle</span></h1>
+    <p class="text-lg text-white/70 mb-10 max-w-2xl mx-auto reveal">Weekly maintenance, hardscape installs, irrigation — MX Build keeps your routes tight, your recurring clients billed automatically, and your crews productive every day.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+      <a href="pricing.html" class="pcta bg-ba hover:bg-blue-600 text-white font-bold px-7 py-3.5 rounded-full text-base transition">Start Free Trial</a>
+      <a href="contact.html" class="border border-white/30 text-white hover:bg-white/10 font-semibold px-7 py-3.5 rounded-full text-base transition">See a Demo</a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-8 mt-14 reveal">
+      <div class="text-center"><p class="text-3xl font-black text-white">500+</p><p class="text-white/50 text-sm mt-1">Landscaping companies</p></div>
+      <div class="w-px bg-white/20 hidden md:block"></div>
+      <div class="text-center"><p class="text-3xl font-black text-white">94%</p><p class="text-white/50 text-sm mt-1">Recurring billing collection rate</p></div>
+      <div class="w-px bg-white/20 hidden md:block"></div>
+      <div class="text-center"><p class="text-3xl font-black text-white">31%</p><p class="text-white/50 text-sm mt-1">More route stops per day</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 bg-bl">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12 reveal"><h2 class="text-3xl font-black text-bt mb-4">Running a landscape business is harder than it looks</h2></div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 ch reveal" style="animation-delay:.05s"><div class="text-2xl mb-3">🗺️</div><h3 class="font-bold text-bt mb-2">Route optimization wastes time</h3><p class="text-gray-500 text-sm">Crews driving across town to backtrack is pure lost time. MX Build builds the optimal route for each crew automatically, saving 1–2 hours of drive time per day.</p></div>
+      <div class="bg-white rounded-2xl p-6 ch reveal" style="animation-delay:.1s"><div class="text-2xl mb-3">🔄</div><h3 class="font-bold text-bt mb-2">Recurring clients unpaid</h3><p class="text-gray-500 text-sm">Weekly mowing clients who pay monthly are easy to forget to invoice. MX Build auto-generates and sends recurring invoices on the schedule you set — and chases them until paid.</p></div>
+      <div class="bg-white rounded-2xl p-6 ch reveal" style="animation-delay:.15s"><div class="text-2xl mb-3">🌱</div><h3 class="font-bold text-bt mb-2">Upsell is missed every week</h3><p class="text-gray-500 text-sm">While mowing, your crew sees a bed that needs mulching. Theo lets them flag it on-site, creates a proposal, and sends it to the client before they leave the property.</p></div>
+      <div class="bg-white rounded-2xl p-6 ch reveal" style="animation-delay:.2s"><div class="text-2xl mb-3">🌧️</div><h3 class="font-bold text-bt mb-2">Rain day rescheduling chaos</h3><p class="text-gray-500 text-sm">One rain day ripples through the whole week's schedule. Theo rebuilds the route plan and notifies affected clients automatically so you don't spend the morning on the phone.</p></div>
+      <div class="bg-white rounded-2xl p-6 ch reveal" style="animation-delay:.25s"><div class="text-2xl mb-3">💼</div><h3 class="font-bold text-bt mb-2">Seasonal contract renewals</h3><p class="text-gray-500 text-sm">Annual maintenance agreements need to be re-sent every fall. Theo auto-generates renewal contracts with updated pricing and sends them to every client at the right time.</p></div>
+      <div class="bg-white rounded-2xl p-6 ch reveal" style="animation-delay:.3s"><div class="text-2xl mb-3">📊</div><h3 class="font-bold text-bt mb-2">Crew productivity unknown</h3><p class="text-gray-500 text-sm">Which crew finishes routes fastest? Which properties take longest? MX Build tracks time per stop and gives you a real productivity picture.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+    <div class="lg:w-1/2 reveal-l">
+      <div class="bg-bt rounded-2xl p-6 shadow-2xl">
+        <p class="text-white/50 text-xs font-semibold uppercase mb-3">Crew A — Monday Route</p>
+        <div class="space-y-2 mb-4">
+          <div class="flex items-center gap-3 bg-white/10 rounded-lg px-3 py-2.5">
+            <div class="w-7 h-7 rounded-full bg-green-500 flex items-center justify-center text-white text-xs font-bold">1</div>
+            <div class="flex-1"><p class="text-white font-medium text-sm">Martinez — 4421 Oak St</p><p class="text-white/40 text-xs">Mow + edge · 45 min · ✓ Done 7:48 AM</p></div>
+            <span class="text-green-400 text-xs">✓</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/10 rounded-lg px-3 py-2.5">
+            <div class="w-7 h-7 rounded-full bg-green-500 flex items-center justify-center text-white text-xs font-bold">2</div>
+            <div class="flex-1"><p class="text-white font-medium text-sm">Chen — 4890 Birch Ave</p><p class="text-white/40 text-xs">Mow + trim + blow · 1h · ✓ Done 9:02 AM</p></div>
+            <span class="text-green-400 text-xs">✓</span>
+          </div>
+          <div class="flex items-center gap-3 border border-ba/40 rounded-lg px-3 py-2.5">
+            <div class="w-7 h-7 rounded-full bg-ba flex items-center justify-center text-white text-xs font-bold">3</div>
+            <div class="flex-1"><p class="text-white font-semibold text-sm">Johnson — 1402 Maple Dr</p><p class="text-white/40 text-xs">Full service · In progress</p></div>
+            <span class="text-ba text-xs">Active</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2.5">
+            <div class="w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-white/30 text-xs">4</div>
+            <div class="flex-1"><p class="text-white/50 text-sm">Rivera — 2218 Pine Blvd</p><p class="text-white/30 text-xs">ETA: ~11:30 AM · 0.4 mi away</p></div>
+          </div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3 flex justify-between text-sm">
+          <div><p class="text-white/50 text-xs">Stops done</p><p class="text-white font-bold">2/5</p></div>
+          <div><p class="text-white/50 text-xs">Revenue today</p><p class="text-green-400 font-bold">$640 / $1,420</p></div>
+          <div><p class="text-white/50 text-xs">On track</p><p class="text-white font-bold text-xs mt-1">✓ Yes</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="lg:w-1/2 reveal-r">
+      <span class="inline-block bg-green-50 text-green-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">🌿 Landscaping-Specific</span>
+      <h2 class="text-3xl lg:text-4xl font-black text-bt mb-6">Route management that maximizes every crew's day</h2>
+      <p class="text-gray-500 text-lg mb-6 leading-relaxed">MX Build builds optimal daily routes based on location, job duration, and priority — then keeps you updated in real time as crews move through their stops. No more wondering where everyone is.</p>
+      <ul class="space-y-4">
+        <li class="flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-green-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div>Proximity-optimized routes — minimize drive time between stops automatically</div></li>
+        <li class="flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-green-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div>Recurring jobs auto-populate every week — no re-entry, no missed clients</div></li>
+        <li class="flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-green-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div>Rain day one-tap reschedule — Theo rebuilds routes and notifies every client</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,#0A1F5C,#1A3A8F)" class="py-24">
+  <div class="max-w-3xl mx-auto px-6 text-center reveal">
+    <div class="flex justify-center mb-6"><div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center"><span class="text-white font-black text-xl">TG</span></div></div>
+    <blockquote class="text-2xl font-bold text-white leading-snug mb-6">"Our crews do 30% more stops a day now because routes are actually optimized. That alone paid for MX Build 10 times over in the first month."</blockquote>
+    <p class="text-white/60 font-semibold">Tom G. · Green Scene Landscaping · Phoenix, AZ · 6 crews</p>
+    <div class="flex justify-center gap-1 mt-3"><span class="text-yellow-400">★★★★★</span></div>
+  </div>
+</section>
+
+<section class="py-20 bg-bl">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-black text-bt mb-10 text-center reveal">Everything landscaping companies need</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <a href="scheduling.html" class="bg-white rounded-2xl p-6 ch reveal flex gap-4"><span class="text-2xl">🗺️</span><div><p class="font-bold text-bt mb-1">Route Optimization</p><p class="text-gray-400 text-sm">Proximity-sorted routes that maximize stops and minimize drive time every day.</p></div></a>
+      <a href="invoicing.html" class="bg-white rounded-2xl p-6 ch reveal flex gap-4" style="animation-delay:.05s"><span class="text-2xl">🔄</span><div><p class="font-bold text-bt mb-1">Recurring Billing</p><p class="text-gray-400 text-sm">Auto-invoice weekly, bi-weekly, or monthly maintenance clients — and auto-collect.</p></div></a>
+      <a href="estimates.html" class="bg-white rounded-2xl p-6 ch reveal flex gap-4" style="animation-delay:.1s"><span class="text-2xl">📋</span><div><p class="font-bold text-bt mb-1">Hardscape Proposals</p><p class="text-gray-400 text-sm">Professional proposals for patios, retaining walls, and irrigation installs in minutes.</p></div></a>
+      <a href="theo-ai.html" class="bg-white rounded-2xl p-6 ch reveal flex gap-4" style="animation-delay:.15s"><span class="text-2xl">🌱</span><div><p class="font-bold text-bt mb-1">On-Site Upsell</p><p class="text-gray-400 text-sm">Crews flag upsell opportunities in the app — Theo turns them into proposals instantly.</p></div></a>
+      <a href="reporting.html" class="bg-white rounded-2xl p-6 ch reveal flex gap-4" style="animation-delay:.2s"><span class="text-2xl">📊</span><div><p class="font-bold text-bt mb-1">Route Profitability</p><p class="text-gray-400 text-sm">See revenue per hour per crew and identify which routes and clients are most profitable.</p></div></a>
+      <a href="mobile-app.html" class="bg-white rounded-2xl p-6 ch reveal flex gap-4" style="animation-delay:.25s"><span class="text-2xl">📱</span><div><p class="font-bold text-bt mb-1">Crew App</p><p class="text-gray-400 text-sm">GPS check-in, service photos, client signature, and payment — right from the yard.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,#0A1F5C 0%,#1A3A8F 60%,#2563EB 100%)" class="py-24">
+  <div class="max-w-3xl mx-auto px-6 text-center reveal">
+    <h2 class="text-4xl font-black text-white mb-6">Built for landscaping. Ready in a day.</h2>
+    <p class="text-white/70 text-lg mb-10">Join 500+ landscaping companies running tighter routes and growing recurring revenue with MX Build.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="pricing.html" class="pcta bg-white text-bd font-bold px-8 py-4 rounded-full text-base hover:bg-gray-50 transition">Start Free Trial</a>
+      <a href="contact.html" class="border border-white/30 text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-full text-base transition">Schedule a Demo</a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-bt text-white py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mb-12">
+      <div class="col-span-2 lg:col-span-1"><a href="index.html" class="flex items-center gap-2 mb-4"><div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563EB,#1A3A8F)"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="font-black text-lg tracking-tight">MX Build</span></a><p class="text-white/40 text-sm">AI-powered field service management for US trade businesses.</p></div>
+      <div><p class="font-bold text-sm mb-4">Industries</p><ul class="space-y-2 text-sm text-white/50"><li><a href="general-contractors.html" class="hover:text-white transition">General Contractors</a></li><li><a href="trade-partners.html" class="hover:text-white transition">Trade Partners</a></li><li><a href="electrical.html" class="hover:text-white transition">Electrical</a></li><li><a href="plumbing.html" class="hover:text-white transition">Plumbing</a></li><li><a href="hvac.html" class="hover:text-white transition">HVAC</a></li><li><a href="roofing.html" class="hover:text-white transition">Roofing</a></li><li><a href="remodeling.html" class="hover:text-white transition">Remodeling</a></li><li><a href="concrete.html" class="hover:text-white transition">Concrete</a></li><li><a href="landscaping.html" class="text-white font-semibold">Landscaping</a></li></ul></div>
+      <div><p class="font-bold text-sm mb-4">Product</p><ul class="space-y-2 text-sm text-white/50"><li><a href="theo-ai.html" class="hover:text-white transition">Theo AI</a></li><li><a href="job-management.html" class="hover:text-white transition">Job Management</a></li><li><a href="estimates.html" class="hover:text-white transition">Estimates & Proposals</a></li><li><a href="invoicing.html" class="hover:text-white transition">Invoicing</a></li><li><a href="smartpay.html" class="hover:text-white transition">SmartPay</a></li><li><a href="accounts-receivable.html" class="hover:text-white transition">AR</a></li><li><a href="accounts-payable.html" class="hover:text-white transition">AP</a></li><li><a href="reporting.html" class="hover:text-white transition">Reporting</a></li><li><a href="mobile-app.html" class="hover:text-white transition">Mobile App</a></li></ul></div>
+      <div><p class="font-bold text-sm mb-4">Resources</p><ul class="space-y-2 text-sm text-white/50"><li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li><li><a href="integrations.html" class="hover:text-white transition">Integrations</a></li><li><a href="customer-stories.html" class="hover:text-white transition">Customer Stories</a></li><li><a href="resources.html" class="hover:text-white transition">Blog & Guides</a></li><li><a href="#" class="hover:text-white transition">Free Tools</a></li><li><a href="#" class="hover:text-white transition">ROI Calculator</a></li><li><a href="#" class="hover:text-white transition">Help Center</a></li><li><a href="#" class="hover:text-white transition">FAQ</a></li></ul></div>
+      <div><p class="font-bold text-sm mb-4">Company</p><ul class="space-y-2 text-sm text-white/50"><li><a href="about.html" class="hover:text-white transition">About</a></li><li><a href="careers.html" class="hover:text-white transition">Careers</a></li><li><a href="contact.html" class="hover:text-white transition">Contact</a></li><li><a href="#" class="hover:text-white transition">Become a Partner</a></li></ul></div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/30"><p>© 2025 MX Build. All rights reserved.</p><div class="flex gap-6"><a href="#" class="hover:text-white transition">Privacy</a><a href="#" class="hover:text-white transition">Terms</a></div></div>
+  </div>
+</footer>
+<script>
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const el=x.target,d=parseFloat(el.style.animationDelay||0)*1000;setTimeout(()=>el.classList.add('visible'),d);ro.unobserve(el);}}),{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>80));
+</script>
+</body>
+</html>

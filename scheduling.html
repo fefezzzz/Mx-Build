@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Scheduling &amp; Dispatch — MX Build</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js" defer></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script>tailwind.config={theme:{extend:{colors:{'bd':'#0A1F5C','bm':'#1A3A8F','ba':'#2563EB','bl':'#F4F6FA','bt':'#1A1A2E'},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+<style>
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.4)}50%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
+@keyframes glow{0%,100%{opacity:.06}50%{opacity:.14}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .5s ease,transform .5s ease}.reveal-l.visible{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .5s ease}.reveal-r.visible{opacity:1;transform:translateX(0)}
+.pcta{animation:pulse2 2.2s infinite}
+#nav{transition:background .3s,box-shadow .3s}#nav.sc{background:#fff!important;box-shadow:0 1px 20px rgba(0,0,0,.08)}
+#nav.sc .nl{color:#1A1A2E!important}#nav.sc .gb{border-color:#d1d5db!important;color:#1A1A2E!important}
+.ch{transition:transform .25s,box-shadow .25s}.ch:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.acc-b{max-height:0;overflow:hidden;transition:max-height .4s ease}.acc-b.open{max-height:500px}
+</style>
+</head>
+<body class="bg-white font-sans text-bt antialiased">
+
+<nav id="nav" class="fixed top-0 inset-x-0 z-50 bg-transparent" x-data="{prod:false,ind:false,res:false}">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex-shrink-0"><svg width="110" viewBox="0 0 110 26" fill="none"><rect width="20" height="20" rx="4" fill="#2563EB"/><path d="M4 15L7.5 8l3.5 5.5L14.5 8 18 15" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="16" font-family="Inter" font-weight="800" font-size="13" fill="white">MX BUILD</text></svg></a>
+    <div class="hidden lg:flex items-center gap-1">
+      <div class="relative" @mouseenter="prod=true" @mouseleave="prod=false">
+        <button class="nl flex items-center gap-1 px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Product <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="prod" x-transition class="absolute top-full left-0 mt-1 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 grid grid-cols-1 gap-0.5">
+          <a href="theo-ai.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-semibold transition-colors"><span class="w-5 h-5 rounded bg-ba/10 flex items-center justify-center text-ba text-[10px] font-bold">AI</span>Theo (AI)</a>
+          <a href="job-management.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Job Management</a>
+          <a href="scheduling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-bl text-sm text-bt font-semibold"><span class="w-5 h-5 rounded bg-gray-100"></span>Scheduling &amp; Dispatch</a>
+          <a href="estimates.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Estimates &amp; Proposals</a>
+          <a href="invoicing.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Invoicing</a>
+          <a href="smartpay.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>SmartPay</a>
+          <a href="accounts-receivable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Accounts Receivable</a>
+          <a href="accounts-payable.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Accounts Payable</a>
+          <a href="reporting.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Reporting &amp; Profitability</a>
+          <a href="mobile-app.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Mobile App</a>
+          <a href="integrations.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors"><span class="w-5 h-5 rounded bg-gray-100"></span>Integrations</a>
+          <div class="border-t border-gray-100 mt-1 pt-1"><a href="all-features.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-ba font-semibold transition-colors">All Features →</a></div>
+        </div>
+      </div>
+      <div class="relative" @mouseenter="ind=true" @mouseleave="ind=false">
+        <button class="nl flex items-center gap-1 px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Industries <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="ind" x-transition class="absolute top-full left-0 mt-1 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 grid grid-cols-2 gap-0.5">
+          <a href="general-contractors.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🏗️ General Contractors</a>
+          <a href="trade-partners.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🤝 Trade Partners/Subs</a>
+          <a href="electrical.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">⚡ Electrical</a>
+          <a href="plumbing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🔧 Plumbing</a>
+          <a href="hvac.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">❄️ HVAC</a>
+          <a href="roofing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🏠 Roofing</a>
+          <a href="remodeling.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🔨 Remodeling</a>
+          <a href="concrete.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🪨 Concrete</a>
+          <a href="landscaping.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🌿 Landscaping</a>
+          <a href="cleaning.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🧹 Cleaning</a>
+          <a href="handyman.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🔩 Handyman</a>
+          <a href="painting.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">🎨 Painting</a>
+          <a href="all-industries.html" class="col-span-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium text-center transition-colors">All Industries →</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nl px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Pricing</a>
+      <div class="relative" @mouseenter="res=true" @mouseleave="res=false">
+        <button class="nl flex items-center gap-1 px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Resources <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="res" x-transition class="absolute top-full left-0 mt-1 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 grid grid-cols-1 gap-0.5">
+          <a href="resources.html#blog" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">Blog</a>
+          <a href="customer-stories.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">Customer Stories</a>
+          <a href="resources.html#guides" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">Guides &amp; Free Tools</a>
+          <a href="resources.html#roi" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">ROI Calculator</a>
+          <a href="resources.html#help" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt transition-colors">Help Center</a>
+        </div>
+      </div>
+      <a href="about.html" class="nl px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#" class="gb hidden md:inline-block px-4 py-2 rounded-lg border border-white/35 text-white text-sm font-medium hover:bg-white/10 transition-colors">Login</a>
+      <a href="pricing.html" class="pcta px-5 py-2.5 rounded-lg bg-ba text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/25">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative overflow-hidden pt-32 pb-20" style="background:linear-gradient(140deg,#0A1F5C 0%,#1A3A8F 55%,#1e4db5 100%)">
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:56px 56px"></div>
+  <div class="relative max-w-5xl mx-auto px-6 text-center">
+    <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/10 text-white text-sm font-medium mb-8">
+      <svg class="w-4 h-4 text-ba" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      Scheduling &amp; Dispatch
+    </div>
+    <h1 class="reveal text-5xl lg:text-6xl font-black text-white leading-[1.07] mb-6" style="animation-delay:.1s">Right Crew. Right Job.<br/><span style="-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#60a5fa,#a78bfa);display:inline">Right Time.</span></h1>
+    <p class="reveal text-xl text-white/70 max-w-2xl mx-auto mb-10" style="animation-delay:.2s">AI-powered scheduling that considers crew skills, job location, drive time, and availability to build the perfect day — automatically. Dispatch faster, drive less, and do more jobs.</p>
+    <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4" style="animation-delay:.3s">
+      <a href="pricing.html" class="pcta px-8 py-4 rounded-xl bg-white text-bd font-black text-base hover:bg-gray-50 transition-colors shadow-xl">Start Free Trial</a>
+      <a href="contact.html" class="px-8 py-4 rounded-xl border border-white/30 text-white font-semibold text-base hover:bg-white/10 transition-colors">See It in Action →</a>
+    </div>
+  </div>
+  <!-- Schedule mockup -->
+  <div class="reveal relative max-w-4xl mx-auto mt-14 px-6" style="animation-delay:.4s">
+    <div class="bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-5 shadow-2xl">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-white font-bold text-sm">Week of Jan 27</span>
+        <span class="bg-ba text-white text-xs px-2 py-0.5 rounded-full font-semibold ml-2">3 crews · 18 jobs</span>
+        <div class="ml-auto flex gap-2 text-white/60 text-xs"><span>📍 Map View</span><span>📋 List</span></div>
+      </div>
+      <div class="grid grid-cols-5 gap-2 text-xs">
+        <div class="text-white/40 text-center font-semibold pb-2">MON</div>
+        <div class="text-white/40 text-center font-semibold pb-2">TUE</div>
+        <div class="text-white/40 text-center font-semibold pb-2">WED</div>
+        <div class="text-white/40 text-center font-semibold pb-2">THU</div>
+        <div class="text-white/40 text-center font-semibold pb-2">FRI</div>
+        <div class="space-y-1.5">
+          <div class="bg-ba/70 rounded p-1.5 text-white">Carlos M. — Panel Upgrade</div>
+          <div class="bg-purple-500/60 rounded p-1.5 text-white">Mike T. — HVAC Maint.</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="bg-green-500/60 rounded p-1.5 text-white">Carlos M. — Wiring x2</div>
+          <div class="bg-ba/70 rounded p-1.5 text-white">Mike T. — Duct Replace</div>
+          <div class="bg-orange-500/60 rounded p-1.5 text-white">Lisa R. — Inspection</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="bg-purple-500/60 rounded p-1.5 text-white">Mike T. — Roof Repair</div>
+          <div class="bg-orange-500/60 rounded p-1.5 text-white">Lisa R. — Estimate</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="bg-ba/70 rounded p-1.5 text-white">Carlos M. — PO Pickup</div>
+          <div class="bg-green-500/60 rounded p-1.5 text-white">All crew — Large job</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="bg-orange-500/60 rounded p-1.5 text-white">Lisa R. — Client review</div>
+          <div class="bg-white/20 rounded p-1.5 text-white/50 text-[10px]">Carlos — Available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFIT CARDS -->
+<section class="py-20 bg-bl">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <p class="reveal text-ba font-semibold text-sm uppercase tracking-wider mb-3">Smart Scheduling</p>
+      <h2 class="reveal text-4xl font-black text-bt" style="animation-delay:.1s">Stop Playing Scheduler. Start Running Jobs.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="reveal ch bg-white rounded-2xl p-8 border border-gray-100" style="animation-delay:.1s">
+        <div class="w-12 h-12 rounded-xl bg-ba/10 flex items-center justify-center mb-5"><svg class="w-6 h-6 text-ba" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+        <h3 class="text-xl font-bold text-bt mb-3">AI-Powered Dispatch</h3>
+        <p class="text-gray-500 leading-relaxed">Theo analyzes skills, location, drive time, and workload to recommend the best crew assignment for every job.</p>
+      </div>
+      <div class="reveal ch bg-white rounded-2xl p-8 border border-gray-100" style="animation-delay:.2s">
+        <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center mb-5"><svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></div>
+        <h3 class="text-xl font-bold text-bt mb-3">Drag &amp; Drop Calendar</h3>
+        <p class="text-gray-500 leading-relaxed">Move jobs, reassign crews, and reschedule — all with simple drag &amp; drop. Changes sync instantly to technician mobile apps.</p>
+      </div>
+      <div class="reveal ch bg-white rounded-2xl p-8 border border-gray-100" style="animation-delay:.3s">
+        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center mb-5"><svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <h3 class="text-xl font-bold text-bt mb-3">Map View &amp; Route Optimization</h3>
+        <p class="text-gray-500 leading-relaxed">See all your crews on a live map. Minimize drive time by grouping jobs geographically — reduce fuel costs and fit in more work each day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 1 -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal-l">
+      <p class="text-ba font-semibold text-sm uppercase tracking-wider mb-3">AI Dispatch</p>
+      <h2 class="text-4xl font-black text-bt mb-5">Theo Builds Your Ideal Schedule</h2>
+      <p class="text-gray-500 text-lg leading-relaxed mb-8">Describe what needs doing and Theo proposes the optimal day — assigning the right tech, blocking the right time, and routing them efficiently. Review, adjust if needed, and send. Done in minutes.</p>
+      <ul class="space-y-3">
+        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-ba mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Skill-matching: only certified techs assigned to relevant jobs</span></li>
+        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-ba mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Drive time optimization — fewer miles, more jobs</span></li>
+        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-ba mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Respects PTO, overtime limits, and crew preferences</span></li>
+      </ul>
+    </div>
+    <div class="reveal-r">
+      <div class="bg-bl rounded-2xl p-5 border border-gray-100">
+        <div class="bg-white rounded-xl p-4 shadow-sm mb-3">
+          <p class="text-xs text-gray-400 font-medium mb-1">THEO SUGGESTION</p>
+          <p class="text-sm text-bt font-semibold">Best assignment for "Panel Upgrade · Garcia · Miami"</p>
+        </div>
+        <div class="space-y-2">
+          <div class="bg-white rounded-xl p-3 border-2 border-ba flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-ba/10 flex items-center justify-center text-ba font-black text-sm">C</div>
+              <div><p class="text-sm font-semibold text-bt">Carlos M.</p><p class="text-xs text-gray-500">Licensed electrician · 4.2mi away · Available 8am</p></div>
+            </div>
+            <span class="text-xs bg-ba text-white px-2 py-1 rounded-full font-semibold">Best match</span>
+          </div>
+          <div class="bg-bl rounded-xl p-3 flex items-center justify-between opacity-70">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 font-black text-sm">L</div>
+              <div><p class="text-sm font-semibold text-bt">Lisa R.</p><p class="text-xs text-gray-500">Licensed electrician · 11.7mi away · Available 10am</p></div>
+            </div>
+            <span class="text-xs text-gray-400">Alt. option</span>
+          </div>
+          <button class="w-full py-2.5 bg-ba text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors">Assign Carlos &amp; Notify</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 2 -->
+<section class="py-24 bg-bl">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal-r order-2 lg:order-1">
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+        <div class="bg-bt p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-2 h-2 rounded-full bg-red-400"></div><div class="w-2 h-2 rounded-full bg-yellow-400"></div><div class="w-2 h-2 rounded-full bg-green-400"></div>
+            <span class="text-white/70 text-xs ml-2">Live Map — Miami Area</span>
+          </div>
+          <!-- SVG Map -->
+          <svg viewBox="0 0 360 200" class="w-full rounded-lg" style="background:#1a3a6e">
+            <rect width="360" height="200" fill="#1a3a6e"/>
+            <line x1="0" y1="60" x2="360" y2="60" stroke="#2563EB" stroke-width="1" opacity="0.3"/>
+            <line x1="0" y1="120" x2="360" y2="120" stroke="#2563EB" stroke-width="1" opacity="0.3"/>
+            <line x1="90" y1="0" x2="90" y2="200" stroke="#2563EB" stroke-width="1" opacity="0.3"/>
+            <line x1="180" y1="0" x2="180" y2="200" stroke="#2563EB" stroke-width="1" opacity="0.3"/>
+            <line x1="270" y1="0" x2="270" y2="200" stroke="#2563EB" stroke-width="1" opacity="0.3"/>
+            <!-- Roads -->
+            <path d="M0 80 Q90 75 180 85 Q270 95 360 80" stroke="#2563EB" stroke-width="2" fill="none" opacity="0.5"/>
+            <path d="M120 0 L130 200" stroke="#2563EB" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <!-- Crew markers -->
+            <circle cx="80" cy="70" r="10" fill="#2563EB"/>
+            <text x="80" y="74" text-anchor="middle" fill="white" font-size="8" font-weight="bold">C</text>
+            <circle cx="200" cy="110" r="10" fill="#7c3aed"/>
+            <text x="200" y="114" text-anchor="middle" fill="white" font-size="8" font-weight="bold">M</text>
+            <circle cx="290" cy="55" r="10" fill="#ea580c"/>
+            <text x="290" y="59" text-anchor="middle" fill="white" font-size="8" font-weight="bold">L</text>
+            <!-- Job pins -->
+            <polygon points="140,40 136,30 144,30" fill="#22c55e"/>
+            <polygon points="250,140 246,130 254,130" fill="#22c55e"/>
+            <polygon points="60,140 56,130 64,130" fill="#f59e0b"/>
+            <!-- Routes -->
+            <path d="M80 70 Q110 55 140 40" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,2" fill="none"/>
+            <path d="M200 110 Q225 125 250 140" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,2" fill="none"/>
+          </svg>
+        </div>
+        <div class="p-4">
+          <div class="grid grid-cols-3 gap-3 text-center text-sm">
+            <div><p class="font-black text-ba text-xl">18</p><p class="text-gray-500 text-xs">Jobs today</p></div>
+            <div><p class="font-black text-green-600 text-xl">11</p><p class="text-gray-500 text-xs">Completed</p></div>
+            <div><p class="font-black text-bt text-xl">34mi</p><p class="text-gray-500 text-xs">Total drive</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-l order-1 lg:order-2">
+      <p class="text-ba font-semibold text-sm uppercase tracking-wider mb-3">Map Dispatch</p>
+      <h2 class="text-4xl font-black text-bt mb-5">See Every Crew, Every Job — Live on the Map</h2>
+      <p class="text-gray-500 text-lg leading-relaxed mb-8">Get a real-time bird's-eye view of your entire operation. See where every tech is, what job they're on, and where they're headed next. Reassign in one click when things change.</p>
+      <ul class="space-y-3">
+        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-ba mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">GPS tracking of field crew (with permission)</span></li>
+        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-ba mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Nearest tech alerts for emergency calls</span></li>
+        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-ba mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Route optimization reduces drive time up to 30%</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 3 -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal-l">
+      <p class="text-ba font-semibold text-sm uppercase tracking-wider mb-3">Customer Notifications</p>
+      <h2 class="text-4xl font-black text-bt mb-5">Clients Always Know When to Expect You</h2>
+      <p class="text-gray-500 text-lg leading-relaxed mb-8">Automated appointment confirmations, day-before reminders, and "tech is on the way" SMS notifications reduce no-shows and boost customer satisfaction scores.</p>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-bl rounded-xl p-4 border border-gray-100 text-center">
+          <p class="text-3xl font-black text-ba mb-1">40%</p>
+          <p class="text-sm text-gray-500">Fewer no-show jobs</p>
+        </div>
+        <div class="bg-bl rounded-xl p-4 border border-gray-100 text-center">
+          <p class="text-3xl font-black text-ba mb-1">4.8★</p>
+          <p class="text-sm text-gray-500">Avg. customer rating</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-r space-y-3">
+      <div class="bg-bl rounded-xl p-4 border border-gray-100">
+        <p class="text-xs text-gray-400 font-semibold mb-2">SMS TO CLIENT</p>
+        <div class="bg-green-500 text-white rounded-xl rounded-tl-sm p-3 text-sm max-w-xs">
+          Hi Sandra! Your HVAC appointment with MX Build is confirmed for Tomorrow, Jan 27 at 9am. Tech: Mike T. Reply STOP to cancel.
+        </div>
+      </div>
+      <div class="bg-bl rounded-xl p-4 border border-gray-100">
+        <p class="text-xs text-gray-400 font-semibold mb-2">DAY-OF NOTIFICATION</p>
+        <div class="bg-ba text-white rounded-xl rounded-tl-sm p-3 text-sm max-w-xs">
+          Mike is on his way! ETA: 12 minutes. Track your tech: mxbuild.app/track/mt2847
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="py-20" style="background:linear-gradient(135deg,#0A1F5C,#1A3A8F)">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <div class="reveal text-6xl text-white/20 font-black leading-none mb-4">"</div>
+    <blockquote class="reveal text-2xl font-semibold text-white leading-relaxed mb-8" style="animation-delay:.1s">"We went from scheduling 12 jobs per truck per week to 17. That's 5 extra revenue opportunities per crew, per week. MX Build scheduling made that happen."</blockquote>
+    <div class="reveal flex items-center justify-center gap-4" style="animation-delay:.2s">
+      <div class="w-12 h-12 rounded-full bg-ba flex items-center justify-center text-white font-black text-lg">R</div>
+      <div class="text-left"><p class="font-bold text-white">Rosa M.</p><p class="text-white/60 text-sm">Owner, ProCool HVAC — Phoenix, AZ</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-28 relative overflow-hidden" style="background:linear-gradient(135deg,#0A1F5C 0%,#1A3A8F 60%,#2563EB 100%)">
+  <div class="absolute inset-0 opacity-[0.05]" style="background-image:radial-gradient(circle at 25px 25px,white 2px,transparent 0);background-size:50px 50px"></div>
+  <div class="relative max-w-3xl mx-auto px-6 text-center">
+    <h2 class="reveal text-4xl lg:text-5xl font-black text-white mb-5">Pack More Jobs Into Every Day</h2>
+    <p class="reveal text-xl text-white/70 mb-10 max-w-xl mx-auto" style="animation-delay:.1s">See how MX Build scheduling can add 5+ jobs per week to your capacity.</p>
+    <div class="reveal mb-8" style="animation-delay:.2s"><a href="pricing.html" class="pcta inline-flex items-center gap-3 px-10 py-4 rounded-2xl bg-white text-bd font-black text-lg hover:bg-gray-50 transition-colors shadow-2xl">Start Free Trial <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a></div>
+  </div>
+</section>
+
+<footer class="bg-bt py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div><svg width="110" viewBox="0 0 110 26" fill="none" class="mb-4"><rect width="20" height="20" rx="4" fill="#2563EB"/><path d="M4 15L7.5 8l3.5 5.5L14.5 8 18 15" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="16" font-family="Inter" font-weight="800" font-size="13" fill="white">MX BUILD</text></svg><p class="text-gray-400 text-sm leading-relaxed">Field service &amp; construction management software, powered by AI.</p></div>
+      <div><p class="text-white font-semibold text-sm mb-4">Industries</p><ul class="space-y-2"><li><a href="electrical.html" class="text-gray-400 text-sm hover:text-white transition-colors">Electrical</a></li><li><a href="plumbing.html" class="text-gray-400 text-sm hover:text-white transition-colors">Plumbing</a></li><li><a href="hvac.html" class="text-gray-400 text-sm hover:text-white transition-colors">HVAC</a></li><li><a href="roofing.html" class="text-gray-400 text-sm hover:text-white transition-colors">Roofing</a></li><li><a href="all-industries.html" class="text-ba text-sm hover:text-blue-400 transition-colors">All Industries →</a></li></ul></div>
+      <div><p class="text-white font-semibold text-sm mb-4">Product</p><ul class="space-y-2"><li><a href="theo-ai.html" class="text-gray-400 text-sm hover:text-white transition-colors">Theo AI</a></li><li><a href="job-management.html" class="text-gray-400 text-sm hover:text-white transition-colors">Job Management</a></li><li><a href="scheduling.html" class="text-gray-400 text-sm hover:text-white transition-colors">Scheduling</a></li><li><a href="estimates.html" class="text-gray-400 text-sm hover:text-white transition-colors">Estimates</a></li><li><a href="invoicing.html" class="text-gray-400 text-sm hover:text-white transition-colors">Invoicing</a></li><li><a href="mobile-app.html" class="text-gray-400 text-sm hover:text-white transition-colors">Mobile App</a></li></ul></div>
+      <div><p class="text-white font-semibold text-sm mb-4">Resources</p><ul class="space-y-2"><li><a href="pricing.html" class="text-gray-400 text-sm hover:text-white transition-colors">Pricing</a></li><li><a href="customer-stories.html" class="text-gray-400 text-sm hover:text-white transition-colors">Customer Stories</a></li><li><a href="resources.html#blog" class="text-gray-400 text-sm hover:text-white transition-colors">Blog</a></li><li><a href="about.html" class="text-gray-400 text-sm hover:text-white transition-colors">About</a></li><li><a href="contact.html" class="text-gray-400 text-sm hover:text-white transition-colors">Contact</a></li></ul></div>
+    </div>
+    <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-gray-500 text-sm">© 2025 MX Build. All rights reserved.</p>
+      <div class="flex gap-6"><a href="#" class="text-gray-500 text-sm hover:text-white transition-colors">Privacy Policy</a><a href="#" class="text-gray-500 text-sm hover:text-white transition-colors">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const el=x.target,d=parseFloat(el.style.animationDelay||0)*1000;setTimeout(()=>el.classList.add('visible'),d);ro.unobserve(el);}}),{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>80));
+</script>
+</body>
+</html>

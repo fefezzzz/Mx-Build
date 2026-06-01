@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pricing – MX Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bd:'#0A1F5C',bm:'#1A3A8F',ba:'#2563EB',bl:'#F4F6FA',bt:'#1A1A2E'},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+<style>
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.4)}50%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.pcta{animation:pulse2 2.2s infinite}
+#nav{transition:background .3s,box-shadow .3s}#nav.sc{background:#fff!important;box-shadow:0 1px 20px rgba(0,0,0,.08)}
+#nav.sc .nl{color:#1A1A2E!important}#nav.sc .gb{border-color:#d1d5db!important;color:#1A1A2E!important}
+.ch{transition:transform .25s,box-shadow .25s}.ch:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.toggle-monthly .ann-label,.toggle-annual .mo-label{display:none}
+.acc-b{border-bottom:1px solid #e5e7eb}.acc-t{display:none}.acc-b.open .acc-t{display:block}.acc-b.open .acc-icon{transform:rotate(45deg)}.acc-icon{transition:transform .25s}
+</style>
+</head>
+<body class="font-sans bg-white text-bt antialiased">
+<nav id="nav" x-data="{prod:false,ind:false,res:false}" class="fixed w-full z-50 top-0" style="background:transparent">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="index.html" class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563EB,#1A3A8F)"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="font-black text-lg text-white nl tracking-tight">MX Build</span></a>
+    <div class="hidden lg:flex items-center gap-1">
+      <div class="relative" @mouseenter="prod=true" @mouseleave="prod=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Products<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="prod" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[640px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 grid grid-cols-2 gap-1">
+          <a href="theo-ai.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🤖</span>Theo AI Assistant</a>
+          <a href="job-management.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">💼</span>Job Management</a>
+          <a href="scheduling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📅</span>Scheduling & Dispatch</a>
+          <a href="estimates.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📋</span>Estimates & Proposals</a>
+          <a href="invoicing.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🧾</span>Invoicing</a>
+          <a href="smartpay.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">💳</span>SmartPay Payments</a>
+          <a href="mobile-app.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">📱</span>Mobile App</a>
+          <a href="integrations.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium"><span class="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center">🔗</span>Integrations</a>
+        </div>
+      </div>
+      <div class="relative" @mouseenter="ind=true" @mouseleave="ind=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Industries<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="ind" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 grid grid-cols-2 gap-1">
+          <a href="electrical.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">⚡ Electrical</a>
+          <a href="plumbing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔧 Plumbing</a>
+          <a href="hvac.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">❄️ HVAC</a>
+          <a href="roofing.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🏠 Roofing</a>
+          <a href="remodeling.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">🔨 Remodeling</a>
+          <a href="all-industries.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">All Industries →</a>
+        </div>
+      </div>
+      <div class="relative" @mouseenter="res=true" @mouseleave="res=false">
+        <button class="nl text-white/90 hover:text-white text-sm font-medium px-3 py-2 flex items-center gap-1">Resources<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button>
+        <div x-show="res" x-transition class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 flex flex-col gap-1">
+          <a href="customer-stories.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">Customer Stories</a>
+          <a href="resources.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">Blog & Guides</a>
+          <a href="about.html" class="px-3 py-2 rounded-lg hover:bg-bl text-sm text-bt font-medium">About Us</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nl text-white/90 hover:text-white text-sm font-semibold px-3 py-2 border-b-2 border-ba">Pricing</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="gb hidden lg:inline-flex nl text-white/90 hover:text-white text-sm font-medium border border-white/30 px-4 py-2 rounded-full transition">Schedule Demo</a>
+      <a href="pricing.html" class="pcta bg-ba hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-full transition">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:linear-gradient(140deg,#0A1F5C 0%,#1A3A8F 55%,#1e4db5 100%);padding-top:96px" class="relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:56px 56px"></div>
+  <div class="max-w-4xl mx-auto px-6 py-20 text-center">
+    <h1 class="text-4xl lg:text-5xl font-black text-white mb-4 reveal">Simple pricing.<br><span style="-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#60a5fa,#a78bfa);display:inline">No surprises, no lock-ins.</span></h1>
+    <p class="text-lg text-white/70 mb-8 reveal">Start free. Upgrade when you're ready. Every plan includes the mobile app, Theo AI, and all core features.</p>
+    <!-- Billing toggle -->
+    <div class="flex items-center justify-center gap-3 mb-2 reveal" id="billing-toggle">
+      <button id="monthly-btn" onclick="setBilling('monthly')" class="text-sm font-semibold px-4 py-1.5 rounded-full bg-white text-bd">Monthly</button>
+      <button id="annual-btn" onclick="setBilling('annual')" class="text-sm font-semibold px-4 py-1.5 rounded-full text-white/60 hover:text-white transition">Annual</button>
+      <span class="bg-green-500/20 text-green-400 text-xs font-semibold px-3 py-1 rounded-full border border-green-500/30">Save 20%</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING CARDS -->
+<section class="py-16 bg-bl">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Starter -->
+      <div class="bg-white rounded-2xl p-8 ch reveal border border-gray-100" style="animation-delay:.05s">
+        <div class="mb-6">
+          <p class="text-sm font-semibold text-gray-400 uppercase mb-2">Starter</p>
+          <div class="flex items-end gap-1">
+            <span class="text-4xl font-black text-bt" id="starter-price">$59</span>
+            <span class="text-gray-400 mb-1.5">/mo</span>
+          </div>
+          <p class="text-gray-400 text-sm mt-1">Up to 2 users · 1 admin</p>
+        </div>
+        <a href="#" class="block w-full text-center border-2 border-ba text-ba font-bold py-3 rounded-full mb-6 hover:bg-ba hover:text-white transition">Start Free Trial</a>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Job management & scheduling</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Estimates & invoicing</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Theo AI (50 queries/mo)</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Mobile app</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>SmartPay at 2.3% + $0.30</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>QuickBooks integration</span></li>
+          <li class="flex items-center gap-2 text-gray-300"><svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Advanced reporting</span></li>
+          <li class="flex items-center gap-2 text-gray-300"><svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Accounts receivable / payable</span></li>
+        </ul>
+      </div>
+
+      <!-- Pro — highlighted -->
+      <div class="rounded-2xl p-8 ch reveal relative" style="animation-delay:.1s;background:linear-gradient(135deg,#0A1F5C,#1A3A8F);box-shadow:0 24px 60px rgba(10,31,92,.4)">
+        <div class="absolute top-5 right-5 bg-ba text-white text-xs font-bold px-3 py-1 rounded-full">Most Popular</div>
+        <div class="mb-6">
+          <p class="text-sm font-semibold text-white/50 uppercase mb-2">Pro</p>
+          <div class="flex items-end gap-1">
+            <span class="text-4xl font-black text-white" id="pro-price">$149</span>
+            <span class="text-white/50 mb-1.5">/mo</span>
+          </div>
+          <p class="text-white/50 text-sm mt-1">Up to 10 users · unlimited jobs</p>
+        </div>
+        <a href="#" class="pcta block w-full text-center bg-ba text-white font-bold py-3 rounded-full mb-6 hover:bg-blue-600 transition">Start Free Trial</a>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-center gap-2 text-white"><svg class="w-4 h-4 text-blue-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Everything in Starter</span></li>
+          <li class="flex items-center gap-2 text-white"><svg class="w-4 h-4 text-blue-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Theo AI (unlimited)</span></li>
+          <li class="flex items-center gap-2 text-white"><svg class="w-4 h-4 text-blue-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Accounts receivable & payable</span></li>
+          <li class="flex items-center gap-2 text-white"><svg class="w-4 h-4 text-blue-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Advanced reporting & analytics</span></li>
+          <li class="flex items-center gap-2 text-white"><svg class="w-4 h-4 text-blue-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>GPS tracking & route optimization</span></li>
+          <li class="flex items-center gap-2 text-white"><svg class="w-4 h-4 text-blue-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>All integrations included</span></li>
+          <li class="flex items-center gap-2 text-white"><svg class="w-4 h-4 text-blue-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Priority support (2h response)</span></li>
+          <li class="flex items-center gap-2 text-white/50"><svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Dedicated onboarding manager</span></li>
+        </ul>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="bg-white rounded-2xl p-8 ch reveal border border-gray-100" style="animation-delay:.15s">
+        <div class="mb-6">
+          <p class="text-sm font-semibold text-gray-400 uppercase mb-2">Enterprise</p>
+          <div class="flex items-end gap-1">
+            <span class="text-4xl font-black text-bt">Custom</span>
+          </div>
+          <p class="text-gray-400 text-sm mt-1">Unlimited users · custom setup</p>
+        </div>
+        <a href="contact.html" class="block w-full text-center border-2 border-bd text-bd font-bold py-3 rounded-full mb-6 hover:bg-bd hover:text-white transition">Talk to Sales</a>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Everything in Pro</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Unlimited users & locations</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Dedicated onboarding manager</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Custom integrations & API access</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>SLA with 1h response time</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Custom Theo AI training</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>White-glove data migration</span></li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-ba flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Volume SmartPay rates</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Trust signals -->
+    <div class="flex flex-wrap justify-center gap-8 mt-12 reveal">
+      <div class="flex items-center gap-2 text-gray-400 text-sm"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>No credit card required for trial</div>
+      <div class="flex items-center gap-2 text-gray-400 text-sm"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>14-day free trial on all plans</div>
+      <div class="flex items-center gap-2 text-gray-400 text-sm"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Cancel anytime — no fees</div>
+      <div class="flex items-center gap-2 text-gray-400 text-sm"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Free data migration</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE COMPARISON TABLE -->
+<section class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-black text-bt mb-10 text-center reveal">Compare plans</h2>
+    <div class="overflow-x-auto reveal">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-gray-100">
+            <th class="text-left py-3 pr-6 font-semibold text-gray-400 w-1/2">Feature</th>
+            <th class="text-center py-3 px-4 font-bold text-bt">Starter</th>
+            <th class="text-center py-3 px-4 font-bold text-ba bg-blue-50 rounded-t-xl">Pro</th>
+            <th class="text-center py-3 px-4 font-bold text-bt">Enterprise</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          <tr><td class="py-3 pr-6 text-gray-600">Users</td><td class="text-center py-3 px-4">2</td><td class="text-center py-3 px-4 bg-blue-50 font-semibold text-bt">10</td><td class="text-center py-3 px-4">Unlimited</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">Jobs per month</td><td class="text-center py-3 px-4">100</td><td class="text-center py-3 px-4 bg-blue-50 font-semibold text-bt">Unlimited</td><td class="text-center py-3 px-4">Unlimited</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">Theo AI queries</td><td class="text-center py-3 px-4">50/mo</td><td class="text-center py-3 px-4 bg-blue-50 font-semibold text-bt">Unlimited</td><td class="text-center py-3 px-4">Unlimited + custom</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">Mobile app</td><td class="text-center">✓</td><td class="text-center bg-blue-50">✓</td><td class="text-center">✓</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">Estimates & invoicing</td><td class="text-center">✓</td><td class="text-center bg-blue-50">✓</td><td class="text-center">✓</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">SmartPay card rate</td><td class="text-center py-3 px-4">2.3%</td><td class="text-center py-3 px-4 bg-blue-50 font-semibold text-bt">2.3%</td><td class="text-center py-3 px-4">Volume rates</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">Accounts receivable / payable</td><td class="text-center text-gray-300">—</td><td class="text-center bg-blue-50">✓</td><td class="text-center">✓</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">Advanced reporting</td><td class="text-center text-gray-300">—</td><td class="text-center bg-blue-50">✓</td><td class="text-center">✓</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">GPS tracking & routing</td><td class="text-center text-gray-300">—</td><td class="text-center bg-blue-50">✓</td><td class="text-center">✓</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">All integrations</td><td class="text-center py-3 px-4">QuickBooks only</td><td class="text-center py-3 px-4 bg-blue-50 font-semibold text-bt">All 30+</td><td class="text-center py-3 px-4">All + custom</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">Support</td><td class="text-center py-3 px-4">Email</td><td class="text-center py-3 px-4 bg-blue-50 font-semibold text-bt">Priority (2h)</td><td class="text-center py-3 px-4">Dedicated (1h SLA)</td></tr>
+          <tr><td class="py-3 pr-6 text-gray-600">Onboarding</td><td class="text-center py-3 px-4">Self-serve</td><td class="text-center py-3 px-4 bg-blue-50 font-semibold text-bt">1:1 call included</td><td class="text-center py-3 px-4 rounded-b-xl">White-glove</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-20 bg-bl">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="text-3xl font-black text-bt mb-10 text-center reveal">Pricing FAQ</h2>
+    <div class="space-y-2 reveal">
+      <div class="acc-b bg-white rounded-2xl overflow-hidden"><button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">Is there really no credit card required to start?<span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button><div class="acc-t px-5 pb-5 text-gray-500">Correct. Your 14-day trial starts the moment you sign up — no card, no commitment. At the end of the trial, you choose a plan or your account pauses (your data is saved).</div></div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden"><button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">What counts as a "user"?<span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button><div class="acc-t px-5 pb-5 text-gray-500">A user is any person with a login — office admin, field technician, or owner. The mobile app is included for all users at no extra charge. You can add more users above your plan limit for $19/user/month.</div></div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden"><button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">Are there any fees on top of the monthly price?<span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button><div class="acc-t px-5 pb-5 text-gray-500">The monthly subscription covers all features in your plan. SmartPay charges apply only when you process payments (2.3% + $0.30 for cards, 0.8% for ACH). There are no setup fees, no data migration fees, and no cancellation fees.</div></div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden"><button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">Can I switch plans at any time?<span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button><div class="acc-t px-5 pb-5 text-gray-500">Yes. Upgrade instantly — new features are available immediately. Downgrade at the end of your billing period. No penalties, no lock-in contracts.</div></div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden"><button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">Do you offer discounts for annual billing?<span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button><div class="acc-t px-5 pb-5 text-gray-500">Yes — annual billing saves 20% on all plans. Switch using the toggle above, or contact us and we'll apply the discount to your next renewal.</div></div>
+      <div class="acc-b bg-white rounded-2xl overflow-hidden"><button class="acc-btn w-full flex items-center justify-between p-5 text-left font-semibold text-bt">What happens to my data if I cancel?<span class="acc-icon text-gray-400 text-2xl leading-none">+</span></button><div class="acc-t px-5 pb-5 text-gray-500">Your data is yours. You can export all jobs, clients, invoices, and reports at any time. After cancellation, your account is paused for 90 days — you can reactivate and pick up where you left off.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#0A1F5C 0%,#1A3A8F 60%,#2563EB 100%)" class="py-24">
+  <div class="max-w-3xl mx-auto px-6 text-center reveal">
+    <h2 class="text-4xl font-black text-white mb-6">Try MX Build free for 14 days</h2>
+    <p class="text-white/70 text-lg mb-10">No credit card. No commitment. Full access to Pro features during your trial.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#" class="pcta bg-white text-bd font-bold px-8 py-4 rounded-full text-base hover:bg-gray-50 transition">Start Free Trial</a>
+      <a href="contact.html" class="border border-white/30 text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-full text-base transition">Talk to Sales</a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-bt text-white py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-12">
+      <div class="col-span-2 lg:col-span-1"><a href="index.html" class="flex items-center gap-2 mb-4"><div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563EB,#1A3A8F)"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="font-black text-lg tracking-tight">MX Build</span></a><p class="text-white/40 text-sm">AI-powered field service management for US trade businesses.</p></div>
+      <div><p class="font-bold text-sm mb-4">Product</p><ul class="space-y-2 text-sm text-white/50"><li><a href="theo-ai.html" class="hover:text-white transition">Theo AI</a></li><li><a href="job-management.html" class="hover:text-white transition">Job Management</a></li><li><a href="scheduling.html" class="hover:text-white transition">Scheduling</a></li><li><a href="estimates.html" class="hover:text-white transition">Estimates</a></li><li><a href="invoicing.html" class="hover:text-white transition">Invoicing</a></li><li><a href="all-features.html" class="hover:text-white transition">All Features →</a></li></ul></div>
+      <div><p class="font-bold text-sm mb-4">Industries</p><ul class="space-y-2 text-sm text-white/50"><li><a href="electrical.html" class="hover:text-white transition">Electrical</a></li><li><a href="plumbing.html" class="hover:text-white transition">Plumbing</a></li><li><a href="hvac.html" class="hover:text-white transition">HVAC</a></li><li><a href="roofing.html" class="hover:text-white transition">Roofing</a></li><li><a href="all-industries.html" class="hover:text-white transition">All Industries →</a></li></ul></div>
+      <div><p class="font-bold text-sm mb-4">Company</p><ul class="space-y-2 text-sm text-white/50"><li><a href="about.html" class="hover:text-white transition">About</a></li><li><a href="customer-stories.html" class="hover:text-white transition">Customer Stories</a></li><li><a href="resources.html" class="hover:text-white transition">Blog & Guides</a></li><li><a href="pricing.html" class="text-white font-semibold">Pricing</a></li><li><a href="contact.html" class="hover:text-white transition">Contact</a></li></ul></div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/30"><p>© 2025 MX Build. All rights reserved.</p><div class="flex gap-6"><a href="#" class="hover:text-white transition">Privacy</a><a href="#" class="hover:text-white transition">Terms</a></div></div>
+  </div>
+</footer>
+<script>
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const el=x.target,d=parseFloat(el.style.animationDelay||0)*1000;setTimeout(()=>el.classList.add('visible'),d);ro.unobserve(el);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>80));
+
+// Billing toggle
+const prices={monthly:{starter:'$59',pro:'$149'},annual:{starter:'$47',pro:'$119'}};
+function setBilling(type){
+  document.getElementById('starter-price').textContent=prices[type].starter;
+  document.getElementById('pro-price').textContent=prices[type].pro;
+  document.getElementById('monthly-btn').className=type==='monthly'?'text-sm font-semibold px-4 py-1.5 rounded-full bg-white text-bd':'text-sm font-semibold px-4 py-1.5 rounded-full text-white/60 hover:text-white transition';
+  document.getElementById('annual-btn').className=type==='annual'?'text-sm font-semibold px-4 py-1.5 rounded-full bg-white text-bd':'text-sm font-semibold px-4 py-1.5 rounded-full text-white/60 hover:text-white transition';
+}
+
+// Accordion
+document.querySelectorAll('.acc-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const b=btn.closest('.acc-b');
+    const wasOpen=b.classList.contains('open');
+    document.querySelectorAll('.acc-b').forEach(x=>x.classList.remove('open'));
+    if(!wasOpen)b.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
